@@ -198,7 +198,7 @@ Following five REST APIs (Controller handler methods) are created for User resou
 * IDE - Eclipse or Spring Tool Suite (STS)
 
 ## 3. Creating and Importing a Project
-Spring Boot provides a web tool called Spring Initializer to bootstrap an application quickly. Just go to http://start.spring.io and follow the steps below to generate a new project.
+There are many ways to create a Spring Boot application. The simplest way is to use Spring Initializr at http://start.spring.io/, which is an online Spring Boot application generator.
 
 Look at the above diagram, we have specified following details:
 * Generate: Maven Project
@@ -337,7 +337,7 @@ resources/templates - contains server-side templates which are rendered by Sprin
 resources/application.properties - This file is very important. It contains application-wide properties. Spring reads the properties defined in this file to configure your application. You can define a server’s default port, server’s context path, database URLs etc, in this file.
 
 ## 4.3. SpringBootCrudRestApplication.java
-This is the starting point to bootstrap the Spring Boot application as a standalone application. Let's discuss few important annotations.
+This spring boot application has an entry point Java class called SpringBootCrudRestApplication.java with the _public static void main(String[] args)_ method, which you can run to start the application.
 ```java
 import org.springframework.boot.SpringApplication;
 
