@@ -734,3 +734,64 @@ Once tomcat is up and running will produce below output:
 2018-09-11 14:49:53.263  INFO 17232 --- [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
 2018-09-11 14:49:53.268  INFO 17232 --- [  restartedMain] c.c.s.SpringBootCrudRestApplication      : Started SpringBootCrudRestApplication in 5.304 seconds (JVM running for 6.442)
 ```
+## 11. Test Using Postman Client
+### 1. Create User REST API
+HTTP Method: POST
+Request URL : http://localhost:8080/api/v1/users
+Request JSON: 
+```json
+{
+    "firstName": "Ramesh",
+    "lastName": "fadatare",
+    "emailId": "ramesh@gmail.com",
+    "createdBy": "Ramesh",
+    "updatedby": "Ramesh"
+}
+```
+diagram here
+
+### 2. Get User by ID REST API
+HTTP Method: GET
+Request URL : http://localhost:8080/api/v1/users/2
+
+diagram here
+
+### 3. Get all users REST API
+HTTP Method: GET
+Request URL: http://localhost:8080/api/v1/users
+
+diagram here
+
+### 4. Update User REST API
+HTTP Method: GET
+Request URL: http://localhost:8080/api/v1/users/5
+Request JSON:
+```json
+{
+    "firstName": "Ram",
+    "lastName": "Jadhav",
+    "emailId": "ramesh123@gmail.com",
+    "createdBy": "Ramesh",
+    "updatedby": "Ramesh"
+}
+```
+Response JSON:
+```json
+{
+    "id": 5,
+    "firstName": "Ram",
+    "lastName": "Jadhav",
+    "emailId": "ramesh123@gmail.com",
+    "createdAt": "2018-09-11T11:19:56.000+0000",
+    "createdBy": "Ramesh",
+    "updatedAt": "2018-09-11T11:26:31.259+0000",
+    "updatedby": "Ramesh"
+}
+```
+diagram here
+
+5. Delete User REST API
+HTTP Method: DELETE
+Request URL: http://localhost:8080/api/v1/users/2
+
+diagram here
