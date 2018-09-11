@@ -1,9 +1,10 @@
 In this article, we will learn how to develop CRUD RESTFul API using Spring boot 2, Hibernate 5, JPA, Maven, and MySQL database.
 
 In this article, we will develop a simple User Management Application which has below CRUD operations.
-`@SpringBootApplication`
 
-## CRUD Rest APIs
+## What you’ll build
+We are building a simple User Management Application which has below CRUD Rest APIs.
+
 Following five REST APIs (Controller handler methods) are created for User resource.
 
 <table border="1" class="colwidths-given docutils">
@@ -177,3 +178,35 @@ Following five REST APIs (Controller handler methods) are created for User resou
 </tr>
 </tbody>
 </table>
+
+## Tools and Technologies Used
+* Spring Boot - 2.0.4.RELEASE
+* JDK - 1.8 or later
+* Spring Framework - 5.0.8 RELEASE
+* Maven - 3.2+
+* IDE - Eclipse or Spring Tool Suite (STS)
+
+## Create and Import a Project
+Spring Boot provides a web tool called Spring Initializer to bootstrap an application quickly. Just go to http://start.spring.io and follow the steps below to generate a new project.
+
+Look at the above diagram, we have specified following details:
+* Generate: Maven Project
+* Java Version: 1.8 (Default)
+* Spring Boot:2.0.4
+* Group: com.companyname
+* Artifact: springbootcrudrest
+* Name: springbootcrudrest
+* Description: Rest API for a Simple User Management Application
+* Package Name : com.companyname.springbootcrudrest
+* Packaging: jar (This is the default value)
+* Dependencies: Web, JPA, MySQL, DevTools
+
+Once, all the details are entered, click on Generate Project button will generate a spring boot project and download with the same name as Artifact name.
+Next, Unzip the downloaded zip file and import it into your favorite IDE.
+
+## Packaging Structure
+Following is the packing structure of our User Management Application -
+
+diagram here
+
+Let’s understand the details of some of the important files and packages -
