@@ -40,7 +40,7 @@ public class CustomerController {
 	private CustomerService customerService;
 }
 ```
-
+## Apply @Autowired Annotation to Different Scenarios
 @Autowired annotation can be applied to different scenarios. Below are the few examples for the same.
 
 Example: Apply the annotation to methods with arbitrary names and/or multiple arguments:
@@ -120,5 +120,18 @@ public class MovieRecommender {
     // ...
 }
 ```
+## @Autowired Annotation Optional Elements
+* boolean	required - Declares whether the annotated dependency is required.
+Example:
+```java
+public class SimpleMovieLister {
 
+    private MovieFinder movieFinder;
 
+    @Autowired(required = false)
+    public void setMovieFinder(MovieFinder movieFinder) {
+        this.movieFinder = movieFinder;
+    }
+    // ...
+}
+```
