@@ -43,3 +43,16 @@ public class Application {
 	}
 }
 ```
+We can also exclude multiple specific auto-configuration class names using String[] excludeName attribute, for example:
+```java
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
+
+@EnableAutoConfiguration(excludeName = {"ThymeleafAutoConfiguration","MongoHealthIndicatorAutoConfiguration"})
+public class Application {
+
+	public static void main(String[] args) {
+		SpringApplication.run(Application.class, args);
+	}
+}
+```
