@@ -4,7 +4,7 @@ In this article, we will discuss a very important Spring Java based configuratio
 @Configuration is a class-level annotation indicating that an object is a source of bean definitions. @Configuration classes declare beans via public @Bean annotated methods. Calls to @Bean methods on @Configuration classes can also be used to define inter-bean dependencies.
 
 The simplest possible @Configuration class would read as follows:
-```
+```java
 import org.springframework.boot.SpringApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -88,3 +88,5 @@ The behavior could be different according to the scope of your bean. We are talk
 * Any nested configuration classes must be declared as static.
 * @Bean methods may not in turn create further configuration classes (any such instances will be treated as regular beans, with their configuration annotations remaining undetected).
 
+## Reference
+https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/context/annotation/Configuration.html
