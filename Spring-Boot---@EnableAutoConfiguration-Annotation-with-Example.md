@@ -3,7 +3,7 @@ In this article, we will discuss important annotation of Spring Boot that is @En
 ## @EnableAutoConfiguration Annotation Overview
 @EnableAutoConfiguration annotation tells Spring Boot to “guess” how you want to configure Spring, based on the jar dependencies that you have added. Since spring-boot-starter-web added Tomcat and Spring MVC, the auto-configuration assumes that you are developing a web application and sets up Spring accordingly.
 
-When we add the below spring-boot-starter-web dependency to maven pom.xml then @EnableAutoConfiguration annotation tells Spring Boot to “guess” and auto-configure Spring application.
+When we add the below spring-boot-starter-web dependency to maven pom.xml then @EnableAutoConfiguration annotation tells Spring Boot to “guess” and auto-configure of Spring application.
 ```XML
 <dependency>
 	<groupId>org.springframework.boot</groupId>
