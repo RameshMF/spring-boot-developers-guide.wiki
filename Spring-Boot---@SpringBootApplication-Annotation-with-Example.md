@@ -50,6 +50,7 @@ public class Application {
 * Class<?>[]	scanBasePackageClass - A type-safe alternative to scanBasePackages() for specifying the packages to scan for annotated components.
 * String[]	scanBasePackages - Base packages to scan for annotated components.
 
+## @SpringBootApplication Annotation Features not Mandatory 
 So far we have seen @SpringBootApplication annotation is equivalent to using @Configuration, @EnableAutoConfiguration, and @ComponentScan but none of these features are mandatory and you may choose to replace this single annotation by any of the features that it enables. For instance, you may not want to use a component scan in your application:
 ```java
 import org.springframework.boot.SpringApplication;
