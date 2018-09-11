@@ -121,7 +121,7 @@ Following five REST APIs (Controller handler methods) are created for User resou
 </div>
 </td>
 <td><div class="first last line-block">
-<div class="line"><code class="docutils literal"><span class="pre">/api/v1/users/{userId}</span></code></div>
+<div class="line"><code class="docutils literal"><span class="pre">/api/v1/users/{id}</span></code></div>
 </div>
 </td>
 <td><div class="first last line-block">
@@ -147,7 +147,7 @@ Following five REST APIs (Controller handler methods) are created for User resou
 </div>
 </td>
 <td><div class="first last line-block">
-<div class="line"><code class="docutils literal"><span class="pre">/api/v1/users/{userId}</span></code></div>
+<div class="line"><code class="docutils literal"><span class="pre">/api/v1/users/{id}</span></code></div>
 </div>
 </td>
 <td><div class="first last line-block">
@@ -173,7 +173,7 @@ Following five REST APIs (Controller handler methods) are created for User resou
 </div>
 </td>
 <td><div class="first last line-block">
-<div class="line"><code class="docutils literal"><span class="pre">/api/v1/users/{userId}</span></code></div>
+<div class="line"><code class="docutils literal"><span class="pre">/api/v1/users/{id}</span></code></div>
 </div>
 </td>
 <td><div class="first last line-block">
