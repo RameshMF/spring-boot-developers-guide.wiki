@@ -1,8 +1,18 @@
-In this article, we will learn how to develop CRUD RESTFul API using Spring boot 2, Hibernate 5, JPA, Maven, and MySQL database.
+In this tutorial, we will learn how to develop CRUD RESTFul API using Spring boot 2, Hibernate 5, JPA, Maven, and MySQL database.
 
-In this article, we will develop a simple User Management Application which has below CRUD operations.
+## Table of Contents
+1. What we’ll build
+2. Tools and Technologies Used
+3. Creating and Importing a Project
+4. Packaging Structure
+5. Configuring MySQL Database
+6. Create a Domain Class - User.java
+7. Creating UserRepository 
+8. Create ResourceNotFoundException Custom Exception
+9. Creating UserController(Contains REST APIs)
+10. Running the Application
 
-## What you’ll build
+## 1. What we’ll build
 We are building a simple User Management Application which has below CRUD Rest APIs.
 
 Following five REST APIs (Controller handler methods) are created for User resource.
@@ -179,7 +189,7 @@ Following five REST APIs (Controller handler methods) are created for User resou
 </tbody>
 </table>
 
-## Tools and Technologies Used
+## 2. Tools and Technologies Used
 * Spring Boot - 2.0.4.RELEASE
 * JDK - 1.8 or later
 * Spring Framework - 5.0.8 RELEASE
@@ -187,7 +197,7 @@ Following five REST APIs (Controller handler methods) are created for User resou
 * Maven - 3.2+
 * IDE - Eclipse or Spring Tool Suite (STS)
 
-## Create and Import a Project
+## 3. Creating and Importing a Project
 Spring Boot provides a web tool called Spring Initializer to bootstrap an application quickly. Just go to http://start.spring.io and follow the steps below to generate a new project.
 
 Look at the above diagram, we have specified following details:
@@ -202,10 +212,10 @@ Look at the above diagram, we have specified following details:
 * Packaging: jar (This is the default value)
 * Dependencies: Web, JPA, MySQL, DevTools
 
-Once, all the details are entered, click on Generate Project button will generate a spring boot project and download with the same name as Artifact name.
+Once, all the details are entered, click on Generate Project button will generate a spring boot project and downloads it.
 Next, Unzip the downloaded zip file and import it into your favorite IDE.
 
-## Packaging Structure
+## 4. Packaging Structure
 Following is the packing structure of our User Management Application -
 
 diagram here
@@ -215,7 +225,7 @@ Let’s understand the details of some of the important files and packages -
 1. resources
 1. SpringBootCrudRestApplication.java
 1. SpringBootCrudRestApplicationTests.java
-### 1. pom.xml
+### 4.1. pom.xml
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -303,7 +313,7 @@ Parent Poms allow you to manage the following things for multiple child projects
 * Dependency Management - Version of dependencies
 * Default Plugin Configuration
 
-### 2. resources/
+### 4.2. resources/
 
 This directory, as the name suggests, is dedicated to all the static resources, templates and property files.
 
@@ -313,7 +323,7 @@ resources/templates - contains server-side templates which are rendered by Sprin
 
 resources/application.properties - This file is very important. It contains application-wide properties. Spring reads the properties defined in this file to configure your application. You can define server’s default port, server’s context path, database URLs etc, in this file.
 
-## 3. SpringBootCrudRestApplication.java
+## 4.3. SpringBootCrudRestApplication.java
 This is stanrting point to bootstrap the Spring Boot application as a standalone application. Let's discuss few important annotations.
 ```java
 import org.springframework.boot.SpringApplication;
@@ -340,7 +350,8 @@ public class SpringBootCrudRestApplication {
 
 The main() method uses Spring Boot’s SpringApplication.run() method to launch an application. Did you notice that there wasn’t a single line of XML? No web.xml file either. This web application is 100% pure Java and you didn’t have to deal with configuring any plumbing or infrastructure.
 
-4. SpringBootCrudRestApplicationTests- Define unit and integration tests here. Example:
+### 4.4. SpringBootCrudRestApplicationTests
+Define unit and integration tests here. Example:
 ```java
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -357,7 +368,7 @@ public class SpringBootCrudRestApplicationTests {
 
 }
 ```
-## Configuring MySQL Database
+## 5. Configuring MySQL Database
 Configure application.properties to connect to your MySQL database.
 Let's open application.properties file and add following database configuration to it.
 ```
@@ -374,7 +385,7 @@ spring.jpa.properties.hibernate.dialect = org.hibernate.dialect.MySQL5InnoDBDial
 spring.jpa.hibernate.ddl-auto = update
 ```
 Change the above configuration such as jdbc url, username and password as per your environment.
-## Create a Domain Class - User.java
+## 6. Create a Domain/Model Class - User.java
 Let's create User model or domain class with following fields:
 * id - primary key
 * firstName - user first name
@@ -398,7 +409,9 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Table;
 
+import org.springframework.data.annotation.CreatedBy;
 import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedBy;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
@@ -412,69 +425,91 @@ public class User {
 	private String lastName;
 	private String emailId;
 	private Date createdAt;
+	private String createdBy;
 	private Date updatedAt;
-
+	private String updatedby;
+	
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	public long getId() {
 		return id;
 	}
-
 	public void setId(long id) {
 		this.id = id;
 	}
-
+	
 	@Column(name = "first_name", nullable = false)
 	public String getFirstName() {
 		return firstName;
 	}
-
 	public void setFirstName(String firstName) {
 		this.firstName = firstName;
 	}
-
+	
 	@Column(name = "last_name", nullable = false)
 	public String getLastName() {
 		return lastName;
 	}
-
 	public void setLastName(String lastName) {
 		this.lastName = lastName;
 	}
-
+	
 	@Column(name = "email_address", nullable = false)
 	public String getEmailId() {
 		return emailId;
 	}
-
 	public void setEmailId(String emailId) {
 		this.emailId = emailId;
 	}
-
+	
 	@Column(name = "created_at", nullable = false)
 	@CreatedDate
 	public Date getCreatedAt() {
 		return createdAt;
 	}
-
 	public void setCreatedAt(Date createdAt) {
 		this.createdAt = createdAt;
 	}
-
+	
+	@Column(name = "created_by", nullable = false)
+	@CreatedBy
+	public String getCreatedBy() {
+		return createdBy;
+	}
+	public void setCreatedBy(String createdBy) {
+		this.createdBy = createdBy;
+	}
+	
 	@Column(name = "updated_at", nullable = false)
 	@LastModifiedDate
 	public Date getUpdatedAt() {
 		return updatedAt;
 	}
-
 	public void setUpdatedAt(Date updatedAt) {
 		this.updatedAt = updatedAt;
 	}
+	
+	@Column(name = "updated_by", nullable = false)
+	@LastModifiedBy
+	public String getUpdatedby() {
+		return updatedby;
+	}
+	public void setUpdatedby(String updatedby) {
+		this.updatedby = updatedby;
+	}
 }
+
 ```
 
-### How to enable JPA Auditing
-In our User model we have annotated _createdAt_ and _updatedAt_ fields with @CreatedDate and @LastModifiedDate annotations respectively.
+### 6.1 How to enable JPA Auditing
+Let's understand important JPA Auditing annotations:
+1. @CreatedDate - Declares a field as the one representing the date the entity containing the field was created.
+
+1. @LastModifiedDate - Declares a field as the one representing the date the entity containing the field was recently modified.
+
+1. @CreatedBy- Declares a field as the one representing the principal that created the entity containing the field.
+
+1. @LastModifiedBy - Declares a field as the one representing the principal that recently modified the entity containing the field.
 
 Now, what we want is that these fields should automatically get populated whenever we create or update an entity.
 
@@ -510,7 +545,7 @@ public class SpringBootCrudRestApplication {
 }
 ```
 So far we have created User model and enabled JPa auditing on it. Next we need to create a repository to access user records to and from database.
-## Create UserRepository 
+## 7. Creating UserRepository 
 ```java
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
@@ -539,7 +574,7 @@ T getOne(ID id);
 <S extends T> List<S> findAll(Example<S> example);
 <S extends T> List<S> findAll(Example<S> example, Sort sort);
 ```
-Create Custom Business Exception
+## 8. Create ResourceNotFoundException Custom Exception
 We’ll define the Rest APIs for creating, retrieving, updating, and deleting a User in the next section.
 
 The APIs will throw a ResourceNotFoundException whenever a User with a given id is not found in the database.
@@ -580,7 +615,7 @@ public class ResourceNotFoundException extends Exception{
     }
 }
 ```
-## Create UserController
+## 9. Creating UserController(Contains REST APIs)
 Now, it's time to create CRUD Rest APIs for User model.
 ```java
 package com.companyname.springbootcrudrest.controller;
@@ -671,7 +706,7 @@ Let's understand all the annotations used in the UserController
 * @DeleteMapping("/user/{id}") - annotation is a short form of @RequestMapping(value="/users/{id}", method=RequestMethod.DELETE).
 * @PathVariable - annotation is used to bind a path variable with a method parameter.
 
-## Running the Application
+## 10. Running the Application
 We have successfully developer all the CRUD Rest api for User model. now it's time to deploy our application in servlet container(embedded tomcat).
 Two ways we can start the standalone Spring boot application.
 1.  From root directory of the application and type the following command to run it -
