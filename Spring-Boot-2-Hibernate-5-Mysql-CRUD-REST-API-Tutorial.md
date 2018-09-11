@@ -309,9 +309,22 @@ All Spring Boot projects typically use spring-boot-starter-parent as the parent 
 ```
 Parent Poms allow you to manage the following things for multiple child projects and modules:
 
-* Configuration - Java Version and Other Propertie
+* Configuration - Java Version and Other Properties
 * Dependency Management - Version of dependencies
 * Default Plugin Configuration
+
+### Easy Dependency Management(Spring boot magic)
+We added the spring-boot-starter-web dependency, it will by default pull all the commonly used libraries while developing Spring MVC applications, such as spring-webmvc, jackson-json, validation-api, and Tomcat.
+
+We added the spring-boot-starter-data-jpa dependency. This pulls all the spring-data-jpa dependencies and adds Hibernate libraries because most applications use Hibernate as a JPA implementation.
+
+### Autoconfiguration(Spring boot magic)
+Not only does the spring-boot-starter-web add all these libraries but it also configures the commonly registered beans like DispatcherServlet, ResourceHandlers, MessageSource, etc. with sensible defaults.
+
+We haven’t defined any of the DataSource, EntityManagerFactory, or TransactionManager beans, but they are automatically created. How? If you have any in-memory database drivers like H2 or HSQL in the classpath, then Spring Boot will automatically create an in-memory data source and will register the EntityManagerFactory and TransactionManager beans automatically with sensible defaults. But you are using MySQL, so you need to explicitly provide MySQL connection details. You have configured those MySQL connection details in the application.properties file and Spring Boot creates a DataSource using those properties.
+
+## Embedded Servlet Container Support(Spring boot magic)
+We added spring-boot-starter-web, which pulls spring-boot-starter-tomcat automatically. When we run the main() method, it starts tomcat as an embedded container so that we don’t have to deploy our application on any externally installed tomcat server. What if we want to use a Jetty server instead of Tomcat? You simply exclude spring-boot-starter-tomcat from spring-boot-starter-web and include springboot- starter-jetty. That’s it.
 
 ### 4.2. resources/
 
@@ -321,10 +334,10 @@ resources/static - contains static resources such as css, js and images.
 
 resources/templates - contains server-side templates which are rendered by Spring.
 
-resources/application.properties - This file is very important. It contains application-wide properties. Spring reads the properties defined in this file to configure your application. You can define server’s default port, server’s context path, database URLs etc, in this file.
+resources/application.properties - This file is very important. It contains application-wide properties. Spring reads the properties defined in this file to configure your application. You can define a server’s default port, server’s context path, database URLs etc, in this file.
 
 ## 4.3. SpringBootCrudRestApplication.java
-This is stanrting point to bootstrap the Spring Boot application as a standalone application. Let's discuss few important annotations.
+This is the starting point to bootstrap the Spring Boot application as a standalone application. Let's discuss few important annotations.
 ```java
 import org.springframework.boot.SpringApplication;
 
