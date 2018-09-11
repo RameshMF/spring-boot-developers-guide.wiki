@@ -45,6 +45,7 @@ public class Application {
 @SpringBootApplication = @Configuration + @EnableAutoConfiguration + @ComponentScan
 ```
 ## SpringBootApplication Annotation Optional Elements
+The following are the parameters accepted in the @SpringBootApplication annotation:
 * Class<?>[]	exclude - Exclude specific auto-configuration classes such that they will never be applied.
 * String[]	excludeName - Exclude specific auto-configuration class names such that they will never be applied.
 * Class<?>[]	scanBasePackageClass - A type-safe alternative to scanBasePackages() for specifying the packages to scan for annotated components.
