@@ -11,7 +11,7 @@ In this tutorial, we will learn how to develop CRUD RESTFul API using Spring boo
 8. Create ResourceNotFoundException Custom Exception
 9. Creating UserController(Contains REST APIs)
 10. Running the Application
-
+11. Test Using Postman Client
 ## 1. What we’ll build
 We are building a simple User Management Application which has below CRUD Rest APIs.
 
