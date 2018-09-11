@@ -33,7 +33,7 @@ The preceding configuration is exactly equivalent to the following Spring XML:
         <bean id="orderService" class="com.companyname.projectname.OrderService"/>
 </beans>
 ```
-Note that the method and bean name in xml are exactly same.
+Note that the method name and bean name in xml are exactly same.
 
 ## Bean dependencies
 A @Bean annotated method can have an arbitrary number of parameters describing the dependencies required to build that bean. For instance if our CustomerController requires an CustomerService we can materialize that dependency via a method parameter:
