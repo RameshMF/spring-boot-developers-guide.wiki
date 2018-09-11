@@ -183,6 +183,7 @@ Following five REST APIs (Controller handler methods) are created for User resou
 * Spring Boot - 2.0.4.RELEASE
 * JDK - 1.8 or later
 * Spring Framework - 5.0.8 RELEASE
+* Hibernate - 5.2.17.Final
 * Maven - 3.2+
 * IDE - Eclipse or Spring Tool Suite (STS)
 
@@ -210,3 +211,491 @@ Following is the packing structure of our User Management Application -
 diagram here
 
 Let’s understand the details of some of the important files and packages -
+1. pom.xml
+1. resources
+1. SpringBootCrudRestApplication.java
+1. SpringBootCrudRestApplicationTests.java
+### 1. pom.xml
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<groupId>com.companyname</groupId>
+	<artifactId>springbootcrudrest</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<packaging>jar</packaging>
+
+	<name>springbootcrudrest</name>
+	<description>Demo project for Spring Boot</description>
+
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>2.0.4.RELEASE</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+		<java.version>1.8</java.version>
+	</properties>
+
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-devtools</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>mysql</groupId>
+			<artifactId>mysql-connector-java</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+		</plugins>
+	</build>
+</project>
+```
+### Spring Boot Maven plugin
+The Spring Boot Maven plugin provides many convenient features:
+
+* It collects all the jars on the classpath and builds a single, runnable "über-jar", which makes it more convenient to execute and transport your service.
+
+* It searches for the public static void main() method to flag as a runnable class.
+
+* It provides a built-in dependency resolver that sets the version number to match Spring Boot dependencies. You can override any version you wish, but it will default to Boot’s chosen set of versions.
+## spring-boot-starter-parent
+All Spring Boot projects typically use spring-boot-starter-parent as the parent in pom.xml.
+```xml
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>2.0.4.RELEASE</version>
+    </parent>
+```
+Parent Poms allow you to manage the following things for multiple child projects and modules:
+
+* Configuration - Java Version and Other Propertie
+* Dependency Management - Version of dependencies
+* Default Plugin Configuration
+
+### 2. resources/
+
+This directory, as the name suggests, is dedicated to all the static resources, templates and property files.
+
+resources/static - contains static resources such as css, js and images.
+
+resources/templates - contains server-side templates which are rendered by Spring.
+
+resources/application.properties - This file is very important. It contains application-wide properties. Spring reads the properties defined in this file to configure your application. You can define server’s default port, server’s context path, database URLs etc, in this file.
+
+## 3. SpringBootCrudRestApplication.java
+This is stanrting point to bootstrap the Spring Boot application as a standalone application. Let's discuss few important annotations.
+```java
+import org.springframework.boot.SpringApplication;
+
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class SpringBootCrudRestApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(SpringBootCrudRestApplication.class, args);
+	}
+}
+```
+@SpringBootApplication is a convenience annotation that adds all of the following:
+
+* @Configuration tags the class as a source of bean definitions for the application context.
+
+* @EnableAutoConfiguration tells Spring Boot to start adding beans based on classpath settings, other beans, and various property settings.
+
+* Normally you would add @EnableWebMvc for a Spring MVC app, but Spring Boot adds it automatically when it sees spring-webmvc on the classpath. This flags the application as a web application and activates key behaviors such as setting up a DispatcherServlet.
+
+* @ComponentScan tells Spring to look for other components, configurations, and services in the hello package, allowing it to find the controllers.
+
+The main() method uses Spring Boot’s SpringApplication.run() method to launch an application. Did you notice that there wasn’t a single line of XML? No web.xml file either. This web application is 100% pure Java and you didn’t have to deal with configuring any plumbing or infrastructure.
+
+4. SpringBootCrudRestApplicationTests- Define unit and integration tests here. Example:
+```java
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.junit4.SpringRunner;
+
+@RunWith(SpringRunner.class)
+@SpringBootTest
+public class SpringBootCrudRestApplicationTests {
+
+	@Test
+	public void contextLoads() {
+	}
+
+}
+```
+## Configuring MySQL Database
+Configure application.properties to connect to your MySQL database.
+Let's open application.properties file and add following database configuration to it.
+```
+spring.datasource.url = jdbc:mysql://localhost:3306/users_database?useSSL=false
+spring.datasource.username = root
+spring.datasource.password = root
+
+
+## Hibernate Properties
+# The SQL dialect makes Hibernate generate better SQL for the chosen database
+spring.jpa.properties.hibernate.dialect = org.hibernate.dialect.MySQL5InnoDBDialect
+
+# Hibernate ddl auto (create, create-drop, validate, update)
+spring.jpa.hibernate.ddl-auto = update
+```
+Change the above configuration such as jdbc url, username and password as per your environment.
+## Create a Domain Class - User.java
+Let's create User model or domain class with following fields:
+* id - primary key
+* firstName - user first name
+* lastName - user last name
+* emailId - user email ID
+* createdAt - user object created date
+* createdBy - use object created by
+* updatedAt - user object updated by
+* updatedby - user object updated by
+
+```java
+package com.companyname.springbootcrudrest.model;
+
+import java.util.Date;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.EntityListeners;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.Table;
+
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+
+@Entity
+@Table(name = "users")
+@EntityListeners(AuditingEntityListener.class)
+public class User {
+
+	private long id;
+	private String firstName;
+	private String lastName;
+	private String emailId;
+	private Date createdAt;
+	private Date updatedAt;
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.AUTO)
+	public long getId() {
+		return id;
+	}
+
+	public void setId(long id) {
+		this.id = id;
+	}
+
+	@Column(name = "first_name", nullable = false)
+	public String getFirstName() {
+		return firstName;
+	}
+
+	public void setFirstName(String firstName) {
+		this.firstName = firstName;
+	}
+
+	@Column(name = "last_name", nullable = false)
+	public String getLastName() {
+		return lastName;
+	}
+
+	public void setLastName(String lastName) {
+		this.lastName = lastName;
+	}
+
+	@Column(name = "email_address", nullable = false)
+	public String getEmailId() {
+		return emailId;
+	}
+
+	public void setEmailId(String emailId) {
+		this.emailId = emailId;
+	}
+
+	@Column(name = "created_at", nullable = false)
+	@CreatedDate
+	public Date getCreatedAt() {
+		return createdAt;
+	}
+
+	public void setCreatedAt(Date createdAt) {
+		this.createdAt = createdAt;
+	}
+
+	@Column(name = "updated_at", nullable = false)
+	@LastModifiedDate
+	public Date getUpdatedAt() {
+		return updatedAt;
+	}
+
+	public void setUpdatedAt(Date updatedAt) {
+		this.updatedAt = updatedAt;
+	}
+}
+```
+
+### How to enable JPA Auditing
+In our User model we have annotated _createdAt_ and _updatedAt_ fields with @CreatedDate and @LastModifiedDate annotations respectively.
+
+Now, what we want is that these fields should automatically get populated whenever we create or update an entity.
+
+To achieve this, we need to do two things -
+
+1. Add Spring Data JPA’s _AuditingEntityListener_ to the domain model.
+
+We have already done this in our Note model with the annotation @EntityListeners(AuditingEntityListener.class).
+```java
+@Entity
+@Table(name = "users")
+@EntityListeners(AuditingEntityListener.class)
+public class User {
+ // rest of the code here
+}
+```
+
+2. Enable JPA Auditing in the main application.
+
+Open SpringBootCrudRestApplication.java and add @EnableJpaAuditing annotation.
+```java
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
+
+@SpringBootApplication
+@EnableJpaAuditing
+public class SpringBootCrudRestApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(SpringBootCrudRestApplication.class, args);
+	}
+}
+```
+So far we have created User model and enabled JPa auditing on it. Next we need to create a repository to access user records to and from database.
+## Create UserRepository 
+```java
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.companyname.springbootcrudrest.model.User;
+
+@Repository
+public interface UserRepository extends JpaRepository<User, Long>{
+
+}
+```
+Note that, we have annotated the interface with @Repository annotation. This tells Spring to bootstrap the repository during component scan.
+
+In the above code, UserRepository interface extends JpaRepository which provides below methodsto deal with database operations:
+```java
+List<T> findAll();
+List<T> findAll(Sort sort);
+List<T> findAllById(Iterable<ID> ids);
+<S extends T> List<S> saveAll(Iterable<S> entities);
+void flush();
+<S extends T> S saveAndFlush(S entity);
+void deleteInBatch(Iterable<T> entities);
+void deleteAllInBatch();
+T getOne(ID id);
+@Override
+<S extends T> List<S> findAll(Example<S> example);
+<S extends T> List<S> findAll(Example<S> example, Sort sort);
+```
+Create Custom Business Exception
+We’ll define the Rest APIs for creating, retrieving, updating, and deleting a User in the next section.
+
+The APIs will throw a ResourceNotFoundException whenever a User with a given id is not found in the database.
+
+Following is the definition of ResourceNotFoundException.
+```java
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.ResponseStatus;
+
+@ResponseStatus(value = HttpStatus.NOT_FOUND)
+public class ResourceNotFoundException extends Exception{
+
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	private String resourceName;
+    private String fieldName;
+    private Object fieldValue;
+
+    public ResourceNotFoundException( String resourceName, String fieldName, Object fieldValue) {
+        super();
+        this.resourceName = resourceName;
+        this.fieldName = fieldName;
+        this.fieldValue = fieldValue;
+    }
+
+    public String getResourceName() {
+        return resourceName;
+    }
+
+    public String getFieldName() {
+        return fieldName;
+    }
+
+    public Object getFieldValue() {
+        return fieldValue;
+    }
+}
+```
+## Create UserController
+Now, it's time to create CRUD Rest APIs for User model.
+```java
+package com.companyname.springbootcrudrest.controller;
+
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import javax.validation.Valid;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.companyname.springbootcrudrest.exception.ResourceNotFoundException;
+import com.companyname.springbootcrudrest.model.User;
+import com.companyname.springbootcrudrest.repository.UserRepository;
+
+@RestController
+@RequestMapping("/api/v1")
+public class UserController {
+	
+	@Autowired
+	private UserRepository userRepository;
+
+	
+	@GetMapping("/users")
+	public List<User> getAllUsers() {
+		return userRepository.findAll();
+	}
+
+	@GetMapping("/users/{id}")
+	public ResponseEntity<User> getUserById(
+			@PathVariable(value = "id") Long userId) throws ResourceNotFoundException {
+		User user = userRepository.findById(userId)
+        .orElseThrow(() -> new ResourceNotFoundException("User", "id", userId));
+		return ResponseEntity.ok().body(user);
+	}
+
+	@PostMapping("/users")
+	public User createUser(@Valid @RequestBody User user) {
+		return userRepository.save(user);
+	}
+
+	@PutMapping("/users/{id}")
+	public ResponseEntity<User> updateUser(
+			@PathVariable(value = "id") Long userId,
+			@Valid @RequestBody User userDetails) throws ResourceNotFoundException {
+		User user = userRepository.findById(userId)
+		        .orElseThrow(() -> new ResourceNotFoundException("User", "id", userId));
+		
+		user.setEmailId(userDetails.getEmailId());
+		user.setLastName(userDetails.getLastName());
+		user.setFirstName(userDetails.getFirstName());
+		user.setUpdatedAt(new Date());
+		final User updatedUser = userRepository.save(user);
+		return ResponseEntity.ok(updatedUser);
+	}
+
+	@DeleteMapping("/user/{id}")
+	public Map<String, Boolean> deleteUser(
+			@PathVariable(value = "id") Long userId) throws Exception {
+		User user = userRepository.findById(userId)
+		        .orElseThrow(() -> new ResourceNotFoundException("User", "id", userId));
+
+		userRepository.delete(user);
+		Map<String, Boolean> response = new HashMap<>();
+		response.put("deleted", Boolean.TRUE);
+		return response;
+	}
+}
+```
+Let's understand all the annotations used in the UserController
+* @RequestMapping("/api/v1") - annotation declares that the url for all the apis in this controller will start with /api/v1
+* @RestController - annotation is a combination of Spring’s @Controller and @ResponseBody annotations.
+* @GetMapping("/users") - annotation is a short form of @RequestMapping(value="/users", method=RequestMethod.GET).
+* @GetMapping("/users/{id}") - annotation is a short form of @RequestMapping(value="/users/{id}", method=RequestMethod.GET).
+* @PostMapping("/users")  - annotation is a short form of @RequestMapping(value="/users", method=RequestMethod.POST).
+* @PutMapping("/users/{id}") - annotation is a short form of @RequestMapping(value="/users/{id}", method=RequestMethod.PUT).
+* @DeleteMapping("/user/{id}") - annotation is a short form of @RequestMapping(value="/users/{id}", method=RequestMethod.DELETE).
+* @PathVariable - annotation is used to bind a path variable with a method parameter.
+
+## Running the Application
+We have successfully developer all the CRUD Rest api for User model. now it's time to deploy our application in servlet container(embedded tomcat).
+Two ways we can start the standalone Spring boot application.
+1.  From root directory of the application and type the following command to run it -
+```
+$ mvn spring-boot:run
+```
+2. From SpringBootCrudRestApplication.java class right click and run as Java Application (main() method).
+
+Once tomcat is up and running will produce below output:
+```
+2018-09-11 14:49:52.666  WARN 17232 --- [  restartedMain] aWebConfiguration$JpaWebMvcConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2018-09-11 14:49:52.702  INFO 17232 --- [  restartedMain] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped "{[/api/v1/users],methods=[GET]}" onto public java.util.List<com.companyname.springbootcrudrest.model.User> com.companyname.springbootcrudrest.controller.UserController.getAllUsers()
+2018-09-11 14:49:52.704  INFO 17232 --- [  restartedMain] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped "{[/api/v1/users/{id}],methods=[GET]}" onto public org.springframework.http.ResponseEntity<com.companyname.springbootcrudrest.model.User> com.companyname.springbootcrudrest.controller.UserController.getUserById(java.lang.Long) throws com.companyname.springbootcrudrest.exception.ResourceNotFoundException
+2018-09-11 14:49:52.705  INFO 17232 --- [  restartedMain] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped "{[/api/v1/users],methods=[POST]}" onto public com.companyname.springbootcrudrest.model.User com.companyname.springbootcrudrest.controller.UserController.createUser(com.companyname.springbootcrudrest.model.User)
+2018-09-11 14:49:52.705  INFO 17232 --- [  restartedMain] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped "{[/api/v1/users/{id}],methods=[PUT]}" onto public org.springframework.http.ResponseEntity<com.companyname.springbootcrudrest.model.User> com.companyname.springbootcrudrest.controller.UserController.updateUser(java.lang.Long,com.companyname.springbootcrudrest.model.User) throws com.companyname.springbootcrudrest.exception.ResourceNotFoundException
+2018-09-11 14:49:52.706  INFO 17232 --- [  restartedMain] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped "{[/api/v1/user/{id}],methods=[DELETE]}" onto public java.util.Map<java.lang.String, java.lang.Boolean> com.companyname.springbootcrudrest.controller.UserController.deleteUser(java.lang.Long) throws java.lang.Exception
+2018-09-11 14:49:52.708  INFO 17232 --- [  restartedMain] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped "{[/error]}" onto public org.springframework.http.ResponseEntity<java.util.Map<java.lang.String, java.lang.Object>> org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController.error(javax.servlet.http.HttpServletRequest)
+2018-09-11 14:49:52.709  INFO 17232 --- [  restartedMain] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped "{[/error],produces=[text/html]}" onto public org.springframework.web.servlet.ModelAndView org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController.errorHtml(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)
+2018-09-11 14:49:52.741  INFO 17232 --- [  restartedMain] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped URL path [/webjars/**] onto handler of type [class org.springframework.web.servlet.resource.ResourceHttpRequestHandler]
+2018-09-11 14:49:52.741  INFO 17232 --- [  restartedMain] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped URL path [/**] onto handler of type [class org.springframework.web.servlet.resource.ResourceHttpRequestHandler]
+2018-09-11 14:49:53.170  INFO 17232 --- [  restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2018-09-11 14:49:53.209  INFO 17232 --- [  restartedMain] o.s.j.e.a.AnnotationMBeanExporter        : Registering beans for JMX exposure on startup
+2018-09-11 14:49:53.211  INFO 17232 --- [  restartedMain] o.s.j.e.a.AnnotationMBeanExporter        : Bean with name 'dataSource' has been autodetected for JMX exposure
+2018-09-11 14:49:53.219  INFO 17232 --- [  restartedMain] o.s.j.e.a.AnnotationMBeanExporter        : Located MBean 'dataSource': registering with JMX server as MBean [com.zaxxer.hikari:name=dataSource,type=HikariDataSource]
+2018-09-11 14:49:53.263  INFO 17232 --- [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2018-09-11 14:49:53.268  INFO 17232 --- [  restartedMain] c.c.s.SpringBootCrudRestApplication      : Started SpringBootCrudRestApplication in 5.304 seconds (JVM running for 6.442)
+```
