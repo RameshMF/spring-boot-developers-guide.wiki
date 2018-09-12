@@ -143,7 +143,7 @@ Once we will import generated spring boot project in IDE, we will see some auto-
 </project>
 
 ```
-## 5. The Springboot2WebappJspApplication.java File
+## 6. The Springboot2WebappJspApplication.java File
 This class provides an entry point with the _public static void main(String[] args)_ method, which you can run to start the application.
 
 Note that _SpringBootServletInitializer_ run a SpringApplication from a traditional WAR deployment
