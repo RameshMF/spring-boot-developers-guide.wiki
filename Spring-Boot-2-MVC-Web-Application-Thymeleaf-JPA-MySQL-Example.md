@@ -135,7 +135,7 @@ The Spring Boot Maven plugin provides many convenient features:
 * It searches for the public static void main() method to flag as a runnable class.
 
 * It provides a built-in dependency resolver that sets the version number to match Spring Boot dependencies. You can override any version you wish, but it will default to Boot’s chosen set of versions.
-## spring-boot-starter-parent
+### spring-boot-starter-parent
 All Spring Boot projects typically use spring-boot-starter-parent as the parent in pom.xml.
 ```xml
     <parent>
@@ -173,7 +173,7 @@ This directory, as the name suggests, is dedicated to all the static resources, 
 
 * resources/application.properties - This file is very important. It contains application-wide properties. Spring reads the properties defined in this file to configure your application. You can define a server’s default port, server’s context path, database URLs etc, in this file.
 
-## The Springboot2WebappThymeleafApplication.java File
+## 5. The Springboot2WebappThymeleafApplication.java File
 This class provides a entry point with the _public static void main(String[] args)_ method, which you can run to start the application.
 ```java
 import org.springframework.boot.SpringApplication;
@@ -199,7 +199,7 @@ public class Springboot2WebappThymeleafApplication {
 
 The main() method uses Spring Boot’s SpringApplication.run() method to launch an application. Did you notice that there wasn’t a single line of XML? No web.xml file either. This web application is 100% pure Java and you didn’t have to deal with configuring any plumbing or infrastructure.
 
-## Create a JPA Entity called User.java
+## 6. Create a JPA Entity called User.java
 ```java
 package net.guides.springboot2.springboot2webappthymeleaf.domain;
 
@@ -249,7 +249,7 @@ public class User
 	}
 }
 ```
-## Create Spring Data JPA Repository - UserRepository.java
+##  7. Create Spring Data JPA Repository - UserRepository.java
 ```java
 package net.guides.springboot2.springboot2webappthymeleaf.repositories;
 
@@ -262,7 +262,7 @@ public interface UserRepository extends JpaRepository<User, Integer>
 
 }
 ```
-## Create Spring Controller - HomeController.java
+## 8. Create Spring Controller - HomeController.java
 ```java
 package net.guides.springboot2.springboot2webappthymeleaf.controllers;
 
@@ -286,7 +286,7 @@ public class HomeController
 	}
 }
 ```
-## Configuring MySQL Database
+## 9. Configuring MySQL Database
 Configure application.properties to connect to your MySQL database.
 Let's open an application.properties file and add following database configuration to it.
 ```
@@ -304,7 +304,7 @@ spring.datasource.password=root
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
 ```
-## Insert SQL Script
+## 10. Insert SQL Script
 Once you will run this application will create user table in database and use below insert SQL script to populate few records in user table.
 ```sql
 INSERT INTO `users_database`.`user` (`id`, `name`) VALUES ('1', 'Salman');
@@ -313,7 +313,7 @@ INSERT INTO `users_database`.`user` (`id`, `name`) VALUES ('3', 'AMIR');
 INSERT INTO `users_database`.`user` (`id`, `name`) VALUES ('4', 'Tiger');
 INSERT INTO `users_database`.`user` (`id`, `name`) VALUES ('5', 'Prabhas');
 ```
-## Create a Thymeleaf View - index.html
+## 11. Create a Thymeleaf View - index.html
 Let's create a Thymeleaf view to show the list of users. Locate below index.html file under src/main/resources/templates folder of this project.
 ```java
 <!DOCTYPE html>
@@ -342,7 +342,7 @@ Let's create a Thymeleaf view to show the list of users. Locate below index.html
 </body>
 </html>
 ```
-## Running the Application
+## 12. Running the Application
 Now run Springboot2WebappThymeleafApplication.java as a Java application and point your browser to http://localhost:8080/.
 You should see the list of users in a table format.
 
