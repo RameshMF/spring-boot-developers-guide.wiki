@@ -1,6 +1,8 @@
 In this article, we will discuss how to enable and configure logging in Spring Boot with an example.
 
-Spring Boot 2 Logging Overview
+First, we will see how logging works in Spring Boot and then we will create a simple example to demonstrate the same.
+
+## Spring Boot 2 Logging Explanation
 Logging is a very important part of any application and it helps with debugging issues. Spring Boot, by default, includes _spring-boot-starter-logging_ as a transitive dependency for the spring-boot-starter module. By default, Spring Boot includes SLF4J along with Logback implementations. Spring Boot has a _LoggingSystem_ abstraction that automatically configures logging based on the logging configuration files available in the classpath.
 
 If Logback is available, Spring Boot will choose it as the logging handler. You can easily configure logging levels within the application.properties file without having to create logging provider-specific configuration files such as _logback.xml_ or _log4j.properties_.
@@ -63,6 +65,8 @@ If you want to use other logging libraries, such as _Log4J_ or _Log4j2_, instead
 </dependency>
 ```
 Now you can add the log4j.properties file to the root classpath, which Spring Boot will automatically use for logging.
+
+## Simple Spring Boot 2 logging Application
 
 Let's develop a simple in-memory Spring Boot 2 logging application.
 
@@ -250,7 +254,7 @@ public class ArticleController {
 	private static final Logger logger = LoggerFactory.getLogger(ArticleService.class);
 	@Autowired
 	private ArticleService articleService;
-	@GetMapping("/hello")
+	@GetMapping("/articles")
 	public List<Article> getArticles() {
 		logger.debug("inside ArticleController.getArticles() method");
 		return articleService.getArticles();
