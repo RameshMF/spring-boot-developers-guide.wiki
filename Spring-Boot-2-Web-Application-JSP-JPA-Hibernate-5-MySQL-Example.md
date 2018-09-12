@@ -55,6 +55,7 @@ Once we will import generated spring boot project in IDE, we will see some auto-
 1. resources
 1. Springboot2WebappJspApplication.java
 1. Springboot2WebappJspApplicationTests.java
+
 ## 5. The pom.xml File
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -142,8 +143,9 @@ Once we will import generated spring boot project in IDE, we will see some auto-
 		</plugins>
 	</build>
 </project>
-
 ```
+
+
 ## 6. The Springboot2WebappJspApplication.java File
 This class provides an entry point with the _public static void main(String[] args)_ method, which you can run to start the application.
 
