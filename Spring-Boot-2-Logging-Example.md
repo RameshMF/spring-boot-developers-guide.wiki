@@ -95,7 +95,7 @@ Once we will import generated spring boot project in IDE, we will see some auto-
 1. pom.xml
 1. resources
 1. Springboot2LoggingApplication.java
-1. Springboot2LoggingApplication.java
+1. Springboot2LoggingApplicationTests.java
 
 ## 5. The pom.xml File
 ```xml
