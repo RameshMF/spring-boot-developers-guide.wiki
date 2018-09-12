@@ -290,6 +290,7 @@ Let’s understand the details of some of the important files and packages -
 	</build>
 </project>
 ```
+From above pom.xml, let's understand few important spring boot features.
 ### Spring Boot Maven plugin
 The Spring Boot Maven plugin provides many convenient features:
 
@@ -324,17 +325,17 @@ Not only does the spring-boot-starter-web add all these libraries but it also co
 We haven’t defined any of the DataSource, EntityManagerFactory, or TransactionManager beans, but they are automatically created. How? If you have any in-memory database drivers like H2 or HSQL in the classpath, then Spring Boot will automatically create an in-memory data source and will register the EntityManagerFactory and TransactionManager beans automatically with sensible defaults. But you are using MySQL, so you need to explicitly provide MySQL connection details. You have configured those MySQL connection details in the application.properties file and Spring Boot creates a DataSource using those properties.
 
 ## Embedded Servlet Container Support(Spring boot magic)
-We added spring-boot-starter-web, which pulls spring-boot-starter-tomcat automatically. When we run the main() method, it starts tomcat as an embedded container so that we don’t have to deploy our application on any externally installed tomcat server. What if we want to use a Jetty server instead of Tomcat? You simply exclude spring-boot-starter-tomcat from spring-boot-starter-web and include springboot- starter-jetty. That’s it.
+We added spring-boot-starter-web, which pulls spring-boot-starter-tomcat automatically. When we run the main() method, it starts tomcat as an embedded container so that we don’t have to deploy our application on any externally installed tomcat server. What if we want to use a Jetty server instead of Tomcat? You simply exclude spring-boot-starter-tomcat from spring-boot-starter-web and include spring-boot- starter-jetty. That’s it.
 
 ### 4.2. resources/
 
 This directory, as the name suggests, is dedicated to all the static resources, templates and property files.
 
-resources/static - contains static resources such as css, js and images.
+* resources/static - contains static resources such as css, js and images.
 
-resources/templates - contains server-side templates which are rendered by Spring.
+* resources/templates - contains server-side templates which are rendered by Spring.
 
-resources/application.properties - This file is very important. It contains application-wide properties. Spring reads the properties defined in this file to configure your application. You can define a server’s default port, server’s context path, database URLs etc, in this file.
+* resources/application.properties - This file is very important. It contains application-wide properties. Spring reads the properties defined in this file to configure your application. You can define a server’s default port, server’s context path, database URLs etc, in this file.
 
 ## 4.3. SpringBootCrudRestApplication.java
 This spring boot application has an entry point Java class called SpringBootCrudRestApplication.java with the _public static void main(String[] args)_ method, which you can run to start the application.
