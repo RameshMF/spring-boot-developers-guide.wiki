@@ -349,37 +349,9 @@ Let's create a users.jsp view to show the list of users. Locate under webapp/WEB
 ```
 ## 13. Running the Application
 Now run Springboot2WebappJspApplication.java as a Java application.
-Call REST API: http://localhost:8080/articles.
-You should see the list of users in a table format.
+http://localhost:8080/users hit this URL in a browser. You should see the list of users in a table format.
 
 diagram here
 
-Note that myapp.log file is created at your correct project location.
-## The logback.xml file
-Let's create a _logback.xml_ file in the root classpath(under resource folder), Spring Boot will automatically use it to configure the logging system.
-```xml
-<configuration>
-	<appender name="STDOUT"
-		class="ch.qos.logback.core.ConsoleAppender">
-		<encoder>
-			<pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
-		</encoder>
-	</appender>
-	<appender name="FILE" class="ch.qos.logback.core.FileAppender">
-		<file>app.log</file>
-		<encoder>
-			<pattern>%date %level [%thread] %logger{10} [%file:%line] %msg%n </pattern>
-		</encoder>
-	</appender>
-	<logger name="com.apress" level="DEBUG" additivity="false">
-		<appender-ref ref="STDOUT" />
-		<appender-ref ref="FILE" />
-	</logger>
-	<root level="INFO">
-		<appender-ref ref="STDOUT" />
-		<appender-ref ref="FILE" />
-	</root>
-</configuration>
-```
-Rerun the application and _app.log_ file is generated at your current location.
+
 
