@@ -75,15 +75,15 @@ There are many ways to create a Spring Boot application. The simplest way is to 
 
 Look at the above diagram, we have specified following details:
 
-Generate: Maven Project
-Java Version: 1.8 (Default)
-Spring Boot:2.0.4
-Group: net.guides.springboot2
-Artifact: springboot2-logging
-Name: springboot2-logging
-Package Name : net.guides.springboot2.springboot2-logging
-Packaging: jar (This is the default value)
-Dependencies: Web
+* Generate: Maven Project
+* Java Version: 1.8 (Default)
+* Spring Boot:2.0.4
+* Group: net.guides.springboot2
+* Artifact: springboot2-logging
+* Name: springboot2-logging
+* Package Name : net.guides.springboot2.springboot2-logging
+* Packaging: jar (This is the default value)
+* Dependencies: Web
 Once, all the details are entered, click on Generate Project button will generate a spring boot project and downloads it. Next, Unzip the downloaded zip file and import it into your favorite IDE.
 
 
