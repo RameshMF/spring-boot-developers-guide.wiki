@@ -748,7 +748,119 @@ Once tomcat is up and running will produce below output:
 2018-09-11 14:49:53.263  INFO 17232 --- [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
 2018-09-11 14:49:53.268  INFO 17232 --- [  restartedMain] c.c.s.SpringBootCrudRestApplication      : Started SpringBootCrudRestApplication in 5.304 seconds (JVM running for 6.442)
 ```
-## 11. Test Using Postman Client
+## 11.Unit Testing REST APIs
+Let's write a Junit test cases for all Rest APIs of User entity.
+```java
+package com.companyname.projectname.springbootcrudrest;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.web.client.TestRestTemplate;
+import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.web.client.HttpClientErrorException;
+
+import com.companyname.springbootcrudrest.SpringBootCrudRestApplication;
+import com.companyname.springbootcrudrest.model.User;
+
+@RunWith(SpringRunner.class)
+@SpringBootTest(classes = SpringBootCrudRestApplication.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+public class SpringBootCrudRestApplicationTests {
+
+	@Autowired
+	private TestRestTemplate restTemplate;
+
+	@LocalServerPort
+	private int port;
+
+	private String getRootUrl() {
+		return "http://localhost:" + port;
+	}
+
+	@Test
+	public void contextLoads() {
+
+	}
+
+	@Test
+	public void testGetAllUsers() {
+		HttpHeaders headers = new HttpHeaders();
+		HttpEntity<String> entity = new HttpEntity<String>(null, headers);
+
+		ResponseEntity<String> response = restTemplate.exchange(getRootUrl() + "/users",
+				HttpMethod.GET, entity, String.class);
+		
+		assertNotNull(response.getBody());
+	}
+
+	@Test
+	public void testGetUserById() {
+		User user = restTemplate.getForObject(getRootUrl() + "/users/1", User.class);
+		System.out.println(user.getFirstName());
+		assertNotNull(user);
+	}
+
+	@Test
+	public void testCreateUser() {
+		User user = new User();
+		user.setEmailId("admin@gmail.com");
+		user.setFirstName("admin");
+		user.setLastName("admin");
+		user.setCreatedBy("admin");
+		user.setUpdatedby("admin");
+
+		ResponseEntity<User> postResponse = restTemplate.postForEntity(getRootUrl() + "/users", user, User.class);
+		assertNotNull(postResponse);
+		assertNotNull(postResponse.getBody());
+	}
+
+	@Test
+	public void testUpdatePost() {
+		int id = 1;
+		User user = restTemplate.getForObject(getRootUrl() + "/users/" + id, User.class);
+		user.setFirstName("admin1");
+		user.setLastName("admin2");
+
+		restTemplate.put(getRootUrl() + "/users/" + id, user);
+
+		User updatedUser = restTemplate.getForObject(getRootUrl() + "/users/" + id, User.class);
+		assertNotNull(updatedUser);
+	}
+
+	@Test
+	public void testDeletePost() {
+		int id = 2;
+		User user = restTemplate.getForObject(getRootUrl() + "/users/" + id, User.class);
+		assertNotNull(user);
+
+		restTemplate.delete(getRootUrl() + "/users/" + id);
+
+		try {
+			user = restTemplate.getForObject(getRootUrl() + "/users/" + id, User.class);
+		} catch (final HttpClientErrorException e) {
+			assertEquals(e.getStatusCode(), HttpStatus.NOT_FOUND);
+		}
+	}
+
+}
+```
+**@SpringBootTest(classes = SpringBootCrudRestApplication.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)** : Launch the entire Spring Boot Application on a Random Port
+
+### Output
+
+diagram here
+
+## 12. Test Using Postman Client
 ### 1. Create User REST API
 HTTP Method: POST
 Request URL : http://localhost:8080/api/v1/users
