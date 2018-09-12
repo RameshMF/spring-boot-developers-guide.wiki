@@ -66,33 +66,6 @@ If you want to use other logging libraries, such as _Log4J_ or _Log4j2_, instead
 ```
 Now you can add the log4j.properties file to the root classpath, which Spring Boot will automatically use for logging.
 
-### Log Format
-The default log output from Spring Boot resembles the following example:
-```
-2014-03-05 10:57:51.112  INFO 45469 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet Engine: Apache Tomcat/7.0.52
-2014-03-05 10:57:51.253  INFO 45469 --- [ost-startStop-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2014-03-05 10:57:51.253  INFO 45469 --- [ost-startStop-1] o.s.web.context.ContextLoader            : Root WebApplicationContext: initialization completed in 1358 ms
-2014-03-05 10:57:51.698  INFO 45469 --- [ost-startStop-1] o.s.b.c.e.ServletRegistrationBean        : Mapping servlet: 'dispatcherServlet' to [/]
-2014-03-05 10:57:51.702  INFO 45469 --- [ost-startStop-1] o.s.b.c.embedded.FilterRegistrationBean  : Mapping filter: 'hiddenHttpMethodFilter' to: [/*]
-```
-The following items are output:
-
-* Date and Time: Millisecond precision and easily sortable.
-* Log Level: ERROR, WARN, INFO, DEBUG, or TRACE.
-* Process ID.
-* A --- separator to distinguish the start of actual log messages.
-* Thread name: Enclosed in square brackets (may be truncated for console output).
-* Logger name: This is usually the source class name (often abbreviated).
-* The log message.
-
-### Console Output
-The default log configuration echoes messages to the console as they are written. By default, ERROR-level, WARN-level, and INFO-level messages are logged. You can also enable a “debug” mode by starting your application with a --debug flag.
-```
-$ java -jar myapp.jar --debug
-```
-### File Output
-By default, Spring Boot logs only to the console and does not write log files. If you want to write log files in addition to the console output, you need to set a _logging.file_ or _logging.path_ property (for example, in your _application.properties_).
-
 ## Simple Spring Boot 2 logging Application
 
 Let's develop a simple in-memory Spring Boot 2 logging application.
