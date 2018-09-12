@@ -6,8 +6,8 @@ In this tutorial, we will learn how to develop CRUD RESTFul API using Spring boo
 3. Creating and Importing a Project
 4. Packaging Structure
 5. Configuring MySQL Database
-6. Create a Domain Class - User.java
-7. Creating UserRepository 
+6. Create a JPA Entity called User.java
+7. Create Spring Data JPA Repository - UserRepository.java
 8. Create ResourceNotFoundException Custom Exception
 9. Creating UserController(Contains REST APIs)
 10. Running the Application
@@ -399,7 +399,7 @@ spring.jpa.properties.hibernate.dialect = org.hibernate.dialect.MySQL5InnoDBDial
 spring.jpa.hibernate.ddl-auto = update
 ```
 Change the above configuration such as jdbc url, username and password as per your environment.
-## 6. Create a Domain/Model Class - User.java
+## 6. Create a JPA Entity called User.java
 Let's create User model or domain class with following fields:
 * id - primary key
 * firstName - user first name
@@ -559,7 +559,7 @@ public class SpringBootCrudRestApplication {
 }
 ```
 So far we have created User model and enabled JPa auditing on it. Next we need to create a repository to access user records to and from database.
-## 7. Creating UserRepository 
+## 7. Create Spring Data JPA Repository - UserRepository.java
 ```java
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
