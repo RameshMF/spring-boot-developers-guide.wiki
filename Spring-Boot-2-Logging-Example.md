@@ -273,13 +273,13 @@ logging.file=myapp.log
 ## Running Application
 
 Now run Springboot2WebappJspApplication.java as a Java application. Call REST API: http://localhost:8080/articles.
-You should see the list of users in a table format.
+You should see the list of articles in a JSON format.
 
 ```json
 [{"id":100,"name":"article"},{"id":200,"name":"article2"}]
 ```
 
-Note that myapp.log file is created at your correct project location.
+Note that _myapp.log_ file is created at your correct project location.
 ## The logback.xml file
 Let's create a _logback.xml_ file in the root classpath(under resource folder), Spring Boot will automatically use it to configure the logging system.
 ```xml
