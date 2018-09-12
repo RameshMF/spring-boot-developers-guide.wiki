@@ -5,13 +5,14 @@ In this article, we will learn how to develop a Spring MVC web application using
 2. Tools and Technologies Used
 3. Creating and Importing a Project
 4. Packaging Structure
-5. Configuring MySQL Database
-6. Create a Domain Class - User.java
-7. Creating UserRepository 
-8. Create ResourceNotFoundException Custom Exception
-9. Creating UserController(Contains REST APIs)
-10. Running the Application
-11. Test Using Postman Client
+5. The Springboot2WebappThymeleafApplication.java File
+6. Create a JPA Entity called User.java
+7. Create Spring Data JPA Repository - UserRepository.java
+8. Create Spring Controller - HomeController.java
+9. Configuring MySQL Database
+10. Insert SQL Script
+11. Create a Thymeleaf View - index.html
+12. Running the Application
 
 ## 1. What we’ll build
 We are building a simple Spring MVC web application and Thymeleaf as a view.
@@ -160,7 +161,7 @@ Not only does the spring-boot-starter-web add all these libraries but it also co
 
 We haven’t defined any of the DataSource, EntityManagerFactory, or TransactionManager beans, but they are automatically created. How? If you have any in-memory database drivers like H2 or HSQL in the classpath, then Spring Boot will automatically create an in-memory data source and will register the EntityManagerFactory and TransactionManager beans automatically with sensible defaults. But you are using MySQL, so you need to explicitly provide MySQL connection details. You have configured those MySQL connection details in the application.properties file and Spring Boot creates a DataSource using those properties.
 
-## Embedded Servlet Container Support(Spring boot magic)
+### Embedded Servlet Container Support(Spring boot magic)
 We added spring-boot-starter-web, which pulls spring-boot-starter-tomcat automatically. When we run the main() method, it starts tomcat as an embedded container so that we don’t have to deploy our application on any externally installed tomcat server. What if we want to use a Jetty server instead of Tomcat? You simply exclude spring-boot-starter-tomcat from spring-boot-starter-web and include spring-boot- starter-jetty. That’s it.
 
 ### 4.2. resources/
