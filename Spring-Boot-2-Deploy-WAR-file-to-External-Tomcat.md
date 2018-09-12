@@ -1,12 +1,13 @@
 In this article, we will discuss how to deploy a Spring Boot web application WAR file to the external Tomcat servlet container.
 
-For Spring Boot WAR deployment, we need to do three steps:
+## Three steps for Spring Boot WAR deployment
+
 1. Change the packaging type.
-If you are using Maven, then in pom.xml, change the packaging type to war.
+
 ```xml
 <packaging>war</packaging>
 ```
-2.  Add spring-boot-starter-tomcat as the provided scope
+2.  Add _spring-boot-starter-tomcat_ as the _provided_ scope
 ```xml
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -52,7 +53,7 @@ Let's develop complete step by step Spring Boot 2 Web application using JSP as V
 13. Running the Application
 
 ## 1. What we’ll build
-We are building a simple Spring MVC web application and JSP as a view and we will deploy this application in external servlet container that is tomcat.
+We are building a simple Spring MVC web application and JSP as a view and we will deploy this application in an external servlet container that is tomcat.
 ## 2. Tools and Technologies Used
 * Spring Boot - 2.0.4.RELEASE
 * JDK - 1.8 or later
@@ -382,8 +383,17 @@ Let's create a users.jsp view to show the list of users. Locate under webapp/WEB
 </html>
 ```
 ## 13. Running the Application
-Now run Springboot2WebappJspApplication.java as a Java application and point your browser to http://localhost:8080/users.
-You should see the list of users in a table format.
+1. It is a maven project so create a war file using the following command:
+```
+mvn clean install or mvn clean package
+```
+2. Once maven builds success then WAR file is generated under a target folder.
+
+Just copy war file to external tomcat webapps folder and start the tomcat server.
+
+3. Hit this link to a browser - http://localhost:8080/springboot2-webapp-jsp-0.0.1-SNAPSHOT/users
+
+Note that you can change the context name from springboot2-webapp-jsp-0.0.1-SNAPSHOT to springboot2-webapp-jsp or as per your requirement.
 
 diagram here
 
