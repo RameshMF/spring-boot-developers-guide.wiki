@@ -48,7 +48,8 @@ We can use the _excludeName_ attribute of the annotation and specify the fully q
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 
-@EnableAutoConfiguration(excludeName = {"org.springframework.boot.autoconfigure.thymeleaf.ThymeleafAutoConfiguration","org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration"})
+@EnableAutoConfiguration(excludeName = {"org.springframework.boot.autoconfigure.thymeleaf.ThymeleafAutoConfiguration",
+"org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration"})
 public class Application {
 
 	public static void main(String[] args) {
