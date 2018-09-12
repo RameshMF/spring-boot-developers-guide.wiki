@@ -54,7 +54,7 @@ Once we will import generated spring boot project in IDE, we will see some auto-
 1. resources
 1. Springboot2WebappJspApplication.java
 1. Springboot2WebappJspApplicationTests.java
-### The pom.xml File
+## 5. The pom.xml File
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
@@ -143,17 +143,6 @@ Once we will import generated spring boot project in IDE, we will see some auto-
 </project>
 
 ```
-
-### 4.2. resources/
-
-This directory, as the name suggests, is dedicated to all the static resources, templates and property files.
-
-* resources/static - contains static resources such as css, js and images.
-
-* resources/templates - contains server-side templates which are rendered by Spring.
-
-* resources/application.properties - This file is very important. It contains application-wide properties. Spring reads the properties defined in this file to configure your application. You can define a server’s default port, server’s context path, database URLs etc, in this file.
-
 ## 5. The Springboot2WebappJspApplication.java File
 This class provides an entry point with the _public static void main(String[] args)_ method, which you can run to start the application.
 
@@ -192,7 +181,7 @@ public class Springboot2WebappJspApplication extends SpringBootServletInitialize
 
 The main() method uses Spring Boot’s SpringApplication.run() method to launch an application. Did you notice that there wasn’t a single line of XML? No web.xml file either. This web application is 100% pure Java and you didn’t have to deal with configuring any plumbing or infrastructure.
 
-## 6. Create a JPA Entity called User.java
+## 7. Create a JPA Entity called User.java
 ```java
 package net.guides.springboot2.springboot2webappjsp.domain;
 
@@ -243,7 +232,7 @@ public class User
 }
 
 ```
-##  7. Create Spring Data JPA Repository - UserRepository.java
+##  8. Create Spring Data JPA Repository - UserRepository.java
 ```java
 package net.guides.springboot2.springboot2webappjsp.repositories;
 
@@ -257,7 +246,7 @@ public interface UserRepository extends JpaRepository<User, Integer>
 }
 
 ```
-## 8. Create Spring Controller - UserController.java
+## 9. Create Spring Controller - UserController.java
 ```java
 package net.guides.springboot2.springboot2webappjsp.controllers;
 
@@ -281,7 +270,7 @@ public class UserController {
 }
 
 ```
-## 9. Configuring MySQL Database and JSP View Resolver
+## 10. Configuring MySQL Database and JSP View Resolver
 Configure application.properties to connect to your MySQL database.
 Let's open an application.properties file and add following database configuration to it.
 ```
@@ -301,7 +290,7 @@ spring.datasource.password=root
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
 ```
-## 10. Insert SQL Script
+## 11. Insert SQL Script
 Once you will run this application will create user table in database and use below insert SQL script to populate few records in user table.
 ```sql
 INSERT INTO `users_database`.`user` (`id`, `name`) VALUES ('1', 'Salman');
@@ -310,7 +299,7 @@ INSERT INTO `users_database`.`user` (`id`, `name`) VALUES ('3', 'AMIR');
 INSERT INTO `users_database`.`user` (`id`, `name`) VALUES ('4', 'Tiger');
 INSERT INTO `users_database`.`user` (`id`, `name`) VALUES ('5', 'Prabhas');
 ```
-## 11. Create a JSP View - users.jsp
+## 12. Create a JSP View - users.jsp
 Let's create a users.jsp view to show the list of users. Locate under webapp/WEB-INF/jsp folder.
 ```java
 <!DOCTYPE html>
@@ -355,7 +344,7 @@ Let's create a users.jsp view to show the list of users. Locate under webapp/WEB
 
 </html>
 ```
-## 12. Running the Application
+## 13. Running the Application
 Now run Springboot2WebappJspApplication.java as a Java application and point your browser to http://localhost:8080/users.
 You should see the list of users in a table format.
 
