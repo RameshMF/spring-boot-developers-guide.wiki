@@ -5,14 +5,15 @@ In this article, we will learn how to develop a Spring MVC web application using
 2. Tools and Technologies Used
 3. Creating and Importing a Project
 4. Packaging Structure
-5. The Springboot2WebappThymeleafApplication.java File
-6. Create a JPA Entity called User.java
-7. Create Spring Data JPA Repository - UserRepository.java
-8. Create Spring Controller - HomeController.java
-9. Configuring MySQL Database
-10. Insert SQL Script
-11. Create a Thymeleaf View - index.html
-12. Running the Application
+5. The pom.xml File
+6. The Springboot2WebappJspApplication.java File
+7. Create a JPA Entity called User.java
+8. Create Spring Data JPA Repository - UserRepository.java
+9. Create Spring Controller - UserController.java
+10. Configuring MySQL Database and JSP View Resolver
+11. Insert SQL Script
+12. Create a JSP View - users.jsp
+13. Running the Application
 
 ## 1. What we’ll build
 We are building a simple Spring MVC web application and JSP as a view. We will create JSP page which displays a list of users from MySQL database.
