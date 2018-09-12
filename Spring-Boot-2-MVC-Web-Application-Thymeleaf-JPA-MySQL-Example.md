@@ -28,6 +28,7 @@ Create HTML page using Thymeleaf which displays a list of users from MySQL datab
 * Maven - 3.2+
 * IDE - Eclipse or Spring Tool Suite (STS)
 * Tomcat - 8.5+
+* Thymeleaf
 
 ## 3. Creating and Importing a Project
 There are many ways to create a Spring Boot application. The simplest way is to use Spring Initializr at http://start.spring.io/, which is an online Spring Boot application generator.
