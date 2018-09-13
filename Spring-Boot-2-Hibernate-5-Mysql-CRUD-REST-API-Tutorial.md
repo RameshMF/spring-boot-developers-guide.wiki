@@ -1,5 +1,6 @@
 In this tutorial, we will learn how to develop CRUD RESTFul API using Spring boot 2, Hibernate 5, JPA, Maven, and MySQL database.
 
+
 ## Table of Contents
 1. What we’ll build
 2. Tools and Technologies Used
@@ -786,7 +787,7 @@ Two ways we can start the standalone Spring boot application.
 ```
 $ mvn spring-boot:run
 ```
-2. From SpringBootCrudRestApplication.java class right click and run as Java Application (main() method).
+2. From your IDE, run the SpringBootCrudRestApplication.main() method as a standalone Java class that will start the embedded Tomcat server on port 8080 and point the browser to http://localhost:8080/.
 
 Once tomcat is up and running will produce below output:
 ```
