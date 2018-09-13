@@ -1,5 +1,15 @@
 In this article, we will discuss how to use Spring @Import annotation with examples.
 
+## @Import Annotation Overview
+
+* @Import annotation indicates one or more @Configuration classes to import.
+
+* @Bean definitions declared in imported @Configuration classes should be accessed by using @Autowired injection. Either the bean itself can be autowired, or the configuration class instance declaring the bean can be autowired.
+
+* @Import annotation may be declared at the class level or as a meta-annotation. 
+
+If XML or other non-@Configuration bean definition resources need to be imported, use the @ImportResource annotation instead.
+
 In Spring XML-based configuration we use <import/> element to load multiple Spring bean configuration files. Example:
 ```xml
 <beans xmlns="http://www.springframework.org/schema/beans"
@@ -13,7 +23,8 @@ In Spring XML-based configuration we use <import/> element to load multiple Spri
 	
 </beans>
 ```
-Spring provides the alternative @Import annotation which allows for loading @Bean definitions from another configuration class:
+## Spring @Import Annotation Example
+Spring provides the alternative @Import annotation which allows for loading @Bean definitions from another configuration class.
 ```java
 @Configuration
 public class ConfigA {
@@ -44,6 +55,8 @@ public static void main(String[] args) {
     B b = ctx.getBean(B.class);
 }
 ```
+## Load Multiple Configuration Class Files Example
+
 @Import annotation also can be used to load @Bean's from multiple configuration class files.
 ```java
 @Configuration
