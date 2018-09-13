@@ -592,7 +592,7 @@ T getOne(ID id);
 ## 8. Exception(Error) Handling for RESTful Services
 Spring Boot provides good default implementation for exception handling for RESTful Services. Let’s quickly look at the default Exception Handling features provided by Spring Boot.
 ### Resource Not Present
-Heres what happens when you fire a request to non-existenttent resource http://localhost:8080/some-dummy-url
+Heres what happens when you fire a request to not resource found: http://localhost:8080/some-dummy-url
 ```json
 {
   "timestamp": 1512713804164,
@@ -979,3 +979,5 @@ HTTP Method: DELETE
 Request URL: http://localhost:8080/api/v1/users/2
 
 diagram here
+
+
