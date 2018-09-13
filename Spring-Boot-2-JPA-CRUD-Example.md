@@ -272,7 +272,7 @@ Please follow the below step by step creating or updating files.
 	</build>
 </project>
 ```
-Create JPA Entity - Employee.java
+## Create JPA Entity - Employee.java
 ```java
 package net.guides.springboot2.springboot2jpacrudexample.model;
 
