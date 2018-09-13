@@ -196,6 +196,7 @@ Following five REST APIs (Controller handler methods) are created for User resou
 * Spring Framework - 5.0.8 RELEASE
 * Hibernate - 5.2.17.Final
 * Maven - 3.2+
+* JPA
 * IDE - Eclipse or Spring Tool Suite (STS)
 
 ## 3. Creating and Importing a Project
@@ -226,7 +227,7 @@ Let’s understand the details of some of the important files and packages -
 1. resources
 1. SpringBootCrudRestApplication.java
 1. SpringBootCrudRestApplicationTests.java
-### 4.1. pom.xml
+### The 4.1. pom.xml File
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -572,7 +573,7 @@ public interface UserRepository extends JpaRepository<User, Long>{
 
 }
 ```
-Note that, we have annotated the interface with @Repository annotation. This tells Spring to bootstrap the repository during component scan.
+Note that, we have annotated the interface with @Repository annotation. This tells Spring to bootstrap the repository during a component scan.
 
 In the above code, UserRepository interface extends JpaRepository which provides below methodsto deal with database operations:
 ```java
