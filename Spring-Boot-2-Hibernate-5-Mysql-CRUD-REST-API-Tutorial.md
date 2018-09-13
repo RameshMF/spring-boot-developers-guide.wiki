@@ -8,7 +8,7 @@ In this tutorial, we will learn how to develop CRUD RESTFul API using Spring boo
 5. Configuring MySQL Database
 6. Create a JPA Entity called User.java
 7. Create Spring Data JPA Repository - UserRepository.java
-8. Create ResourceNotFoundException Custom Exception
+8. Exception(Error) Handling for RESTful Services
 9. Creating UserController(Contains REST APIs)
 10. Running the Application
 11. Unit Testing REST APIs
@@ -589,45 +589,102 @@ T getOne(ID id);
 <S extends T> List<S> findAll(Example<S> example);
 <S extends T> List<S> findAll(Example<S> example, Sort sort);
 ```
-## 8. Create ResourceNotFoundException Custom Exception
-We’ll define the Rest APIs for creating, retrieving, updating, and deleting a User in the next section.
+## 8. Exception(Error) Handling for RESTful Services
+Spring Boot provides good default implementation for exception handling for RESTful Services. Let’s quickly look at the default Exception Handling features provided by Spring Boot.
+### Resource Not Present
+Heres what happens when you fire a request to non-existenttent resource http://localhost:8080/some-dummy-url
+```json
+{
+  "timestamp": 1512713804164,
+  "status": 404,
+  "error": "Not Found",
+  "message": "No message available",
+  "path": "/some-dummy-url"
+}
+```
+Thats a cool error response. It contains all the details that are typically needed.
 
-The APIs will throw a ResourceNotFoundException whenever a User with a given id is not found in the database.
+### What happens when we throw an Exception?
+Let’s see what Spring Boot does when an exception is thrown from a Resource. we can specify the Response Status for a specific exception along with the definition of the Exception with ‘@ResponseStatus’ annotation.
 
-Following is the definition of ResourceNotFoundException.
+Lets create a ResourceNotFoundException.java class.
 ```java
+package com.companyname.springbootcrudrest.exception;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
 @ResponseStatus(value = HttpStatus.NOT_FOUND)
 public class ResourceNotFoundException extends Exception{
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;
-	private String resourceName;
-    private String fieldName;
-    private Object fieldValue;
 
-    public ResourceNotFoundException( String resourceName, String fieldName, Object fieldValue) {
-        super();
-        this.resourceName = resourceName;
-        this.fieldName = fieldName;
-        this.fieldValue = fieldValue;
+	public ResourceNotFoundException(String message){
+    	super(message);
     }
+}
+```
+### Customizing Error Response Structure
+Default error response provided by Spring Boot contains all the details that are typically needed.
 
-    public String getResourceName() {
-        return resourceName;
-    }
+However, you might want to create a framework independent response structure for your organization. In that case, you can define a specific error response structure.
 
-    public String getFieldName() {
-        return fieldName;
-    }
+Let’s define a simple error response bean.
+```java
+package com.companyname.springbootcrudrest.exception;
 
-    public Object getFieldValue() {
-        return fieldValue;
-    }
+import java.util.Date;
+
+public class ErrorDetails {
+	private Date timestamp;
+	private String message;
+	private String details;
+
+	public ErrorDetails(Date timestamp, String message, String details) {
+		super();
+		this.timestamp = timestamp;
+		this.message = message;
+		this.details = details;
+	}
+
+	public Date getTimestamp() {
+		return timestamp;
+	}
+
+	public String getMessage() {
+		return message;
+	}
+
+	public String getDetails() {
+		return details;
+	}
+}
+```
+To use ErrorDetails to return the error response, let’s create a GlobalExceptionHandler class annotated with @ControllerAdvice annotation. This class handles exception specific and global exception in common place.
+```java
+package com.companyname.springbootcrudrest.exception;
+
+import java.util.Date;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.context.request.WebRequest;
+
+@ControllerAdvice
+public class GlobalExceptionHandler {
+	@ExceptionHandler(ResourceNotFoundException.class)
+	public ResponseEntity<?> resourceNotFoundException(ResourceNotFoundException ex, WebRequest request) {
+		ErrorDetails errorDetails = new ErrorDetails(new Date(), ex.getMessage(), request.getDescription(false));
+		return new ResponseEntity<>(errorDetails, HttpStatus.NOT_FOUND);
+	}
+
+	@ExceptionHandler(Exception.class)
+	public ResponseEntity<?> globleExcpetionHandler(Exception ex, WebRequest request) {
+		ErrorDetails errorDetails = new ErrorDetails(new Date(), ex.getMessage(), request.getDescription(false));
+		return new ResponseEntity<>(errorDetails, HttpStatus.INTERNAL_SERVER_ERROR);
+	}
 }
 ```
 ## 9. Creating UserController(Contains REST APIs)
