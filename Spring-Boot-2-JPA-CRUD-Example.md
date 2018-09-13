@@ -65,7 +65,7 @@ We will build a simple Employee Management Application using Spring Boot 2 JPA. 
 </div>
 </td>
 <td><div class="first last line-block">
-<div class="line">All User resources are fetched.</div>
+<div class="line">All Employee resources are fetched.</div>
 </div>
 </td>
 </tr>
@@ -74,7 +74,7 @@ We will build a simple Employee Management Application using Spring Boot 2 JPA. 
 </div>
 </td>
 <td><div class="first last line-block">
-<div class="line">POST User</div>
+<div class="line">POST Employee </div>
 </div>
 </td>
 <td><div class="first last line-block">
@@ -91,7 +91,7 @@ We will build a simple Employee Management Application using Spring Boot 2 JPA. 
 </div>
 </td>
 <td><div class="first last line-block">
-<div class="line">A new User resource is created.</div>
+<div class="line">A new Employee resource is created.</div>
 </div>
 </td>
 </tr>
@@ -100,7 +100,7 @@ We will build a simple Employee Management Application using Spring Boot 2 JPA. 
 </div>
 </td>
 <td><div class="first last line-block">
-<div class="line">GET User</div>
+<div class="line">GET Employee </div>
 </div>
 </td>
 <td><div class="first last line-block">
@@ -117,7 +117,7 @@ We will build a simple Employee Management Application using Spring Boot 2 JPA. 
 </div>
 </td>
 <td><div class="first last line-block">
-<div class="line">One User resource is fetched.</div>
+<div class="line">One Employee resource is fetched.</div>
 </div>
 </td>
 </tr>
@@ -126,7 +126,7 @@ We will build a simple Employee Management Application using Spring Boot 2 JPA. 
 </div>
 </td>
 <td><div class="first last line-block">
-<div class="line">PUT User</div>
+<div class="line">PUT Employee </div>
 </div>
 </td>
 <td><div class="first last line-block">
@@ -143,7 +143,7 @@ We will build a simple Employee Management Application using Spring Boot 2 JPA. 
 </div>
 </td>
 <td><div class="first last line-block">
-<div class="line">User resource is updated.</div>
+<div class="line">Employee resource is updated.</div>
 </div>
 </td>
 </tr>
@@ -152,7 +152,7 @@ We will build a simple Employee Management Application using Spring Boot 2 JPA. 
 </div>
 </td>
 <td><div class="first last line-block">
-<div class="line">DELETE User</div>
+<div class="line">DELETE Employee </div>
 </div>
 </td>
 <td><div class="first last line-block">
@@ -169,7 +169,7 @@ We will build a simple Employee Management Application using Spring Boot 2 JPA. 
 </div>
 </td>
 <td><div class="first last line-block">
-<div class="line">User resource is deleted.</div>
+<div class="line">Employee resource is deleted.</div>
 </div>
 </td>
 </tr>
