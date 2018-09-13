@@ -1,4 +1,4 @@
-In Spring, you can use @PropertySource annotation to externalize your configuration to a properties file. In this tutorial, we will show you how to use @PropertySource to read a properties file and display the values with @Value and Environment.
+In Spring, you can use @PropertySource annotation to externalize your configuration to a properties file. In this article, we will show you how to use @PropertySource to read a properties file and display the values with @Value and Environment.
 
 The @PropertySource annotation provides a convenient and declarative mechanism for adding a PropertySource to Spring’s Environment. To be used in conjunction with @Configuration classes.
 
