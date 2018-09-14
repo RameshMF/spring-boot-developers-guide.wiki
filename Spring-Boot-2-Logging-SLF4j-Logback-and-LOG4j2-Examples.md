@@ -1,5 +1,6 @@
 In this article, we will discuss how to enable and configure logging in Spring Boot with an example.
 
+Learn how to log effectively with Spring Boot. We will look at Spring Boot Starter for Logging. We will look at the defaults in Spring Boot for Logging - Logback and SLF4J. We will also looking at the Spring Boot starter for log4j2.
 First, we will see how logging works in Spring Boot and then we will create a simple example to demonstrate the same.
 
 ## Spring Boot 2 Logging Feature Overview
