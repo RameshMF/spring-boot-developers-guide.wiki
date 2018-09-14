@@ -6,7 +6,7 @@ Spring Boot provides the _@SpringBootTest_ annotation, which uses SpringApplicat
 Important: A key part of integration testing is testing all the layers in the application.
 ```
 
-Table of Contents
+## Table of Contents
 1. What we’ll build
 1. Tools and Technologies Used
 1. Creating and Importing a Project
@@ -14,6 +14,7 @@ Table of Contents
 1. The pom.xml File
 1. Create JPA Entity - Employee.java
 1. Create Spring Data Repository - EmployeeRepository.java
+1. Create Spring Rest Controller - EmployeeController.java
 1. Exception(Error) Handling for RESTful Services
 1. Running Application
 1. Integration Testing REST APIs
