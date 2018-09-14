@@ -1,7 +1,5 @@
 In this article, we will learn how to test JPA Repository Testing using Spring boot provided @DataJpaTest annotation.
 
-## Testing Persistence Layer Components Using @DataJpaTest
-
 Sometimes we might want to test the persistence layer components of our application, which doesn’t require the loading
 of many components like controllers, security configuration, and so on. Spring Boot provides the _@DataJpaTest_ annotation to test the Spring beans, which talk to relational databases.
 
