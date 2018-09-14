@@ -1,5 +1,18 @@
 In this article, we will develop a Spring Boot 2 JPA CRUD RESTFul APIs and MySQL as a database.
 
+## Table of Contents
+1. What we’ll build
+1. Tools and Technologies Used
+1. Creating and Importing a Project
+1. Packaging Structure
+1. The pom.xml File
+1. Create JPA Entity - Employee.java
+1. Create Spring Data Repository - EmployeeRepository.java
+1. Create Spring Rest Controller - EmployeeController.java
+1. Exception(Error) Handling for RESTful Services
+1. Running Application
+1. Integration Testing REST APIs
+
 ## 1. What we’ll build
 
 We will build a simple Employee Management Application using Spring Boot 2 JPA. Following are five REST APIs (Controller handler methods) are created for Employee resource.
