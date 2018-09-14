@@ -6,6 +6,18 @@ Spring Boot provides the _@SpringBootTest_ annotation, which uses SpringApplicat
 Important: A key part of integration testing is testing all the layers in the application.
 ```
 
+Table of Contents
+1. What we’ll build
+1. Tools and Technologies Used
+1. Creating and Importing a Project
+1. Packaging Structure
+1. The pom.xml File
+1. Create JPA Entity - Employee.java
+1. Create Spring Data Repository - EmployeeRepository.java
+1. Exception(Error) Handling for RESTful Services
+1. Running Application
+1. Integration Testing REST APIs
+
 ## 1. What we’ll build
 
 We will build a CRUD REST APIs using Spring Boot 2, JPA and MySQL as database. Following are five REST APIs (Controller handler methods) are created for Employee resource and we will write Integration tests for all these REST APIs.
@@ -182,7 +194,7 @@ We will build a CRUD REST APIs using Spring Boot 2, JPA and MySQL as database. F
 </tbody>
 </table>
 
-## Tools and Technologies Used
+## 2. Tools and Technologies Used
 * Spring Boot - 2.0.4.RELEASE
 * JDK - 1.8 or later
 * Spring Framework - 5.0.8 RELEASE
@@ -213,7 +225,7 @@ Next, Unzip the downloaded zip file and import it into your favorite IDE.
 Refer following project structure -
 
 
-## The pom.xml File
+## 5. The pom.xml File
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -296,7 +308,7 @@ The _spring-boot-starter-test_ “Starter” (in the test scope) contains the fo
 * JSONassert: An assertion library for JSON.
 * JsonPath: XPath for JSON.
 
-## Create JPA Entity - Employee.java
+## 6. Create JPA Entity - Employee.java
 ```java
 package net.guides.springboot2.springboot2jpacrudexample.model;
 
@@ -367,7 +379,7 @@ public class Employee {
 	
 }
 ```
-## Create Spring Data Repository - EmployeeRepository.java
+## 7. Create Spring Data Repository - EmployeeRepository.java
 ```java
 package net.guides.springboot2.springboot2jpacrudexample.repository;
 
@@ -381,7 +393,7 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long>{
 
 }
 ```
-## Create Spring Rest Controller - EmployeeController.java
+## 8. Create Spring Rest Controller - EmployeeController.java
 ```java
 package net.guides.springboot2.springboot2jpacrudexample.controller;
 
@@ -456,7 +468,7 @@ public class EmployeeController {
 	}
 }
 ```
-## Exception(Error) Handling for RESTful Services
+## 9. Exception(Error) Handling for RESTful Services
 Spring Boot provides good default implementation for exception handling for RESTful Services. Let’s quickly look at the default Exception Handling features provided by Spring Boot.
 ### Resource Not Present
 Heres what happens when you fire a request to not resource found: http://localhost:8080/some-dummy-url
@@ -554,7 +566,7 @@ public class GlobalExceptionHandler {
 	}
 }
 ```
-## Running Application
+## 10. Running Application
 This spring boot application has an entry point Java class called SpringBootCrudRestApplication.java with the _public static void main(String[] args)_ method, which you can run to start the application.
 ```java
 import org.springframework.boot.SpringApplication;
@@ -569,7 +581,7 @@ public class Application {
 	}
 }
 ```
-## Integration Testing REST APIs
+## 11. Integration Testing REST APIs
 **When we are writing an integration test for a rest service, we would want to launch the entire spring context.**
 ```java
 package net.guides.springboot2.springboot2jpacrudexample;
@@ -696,6 +708,6 @@ ApplicationContext.
 
 - NONE—Loads an ApplicationContext using SpringApplication but does not provide a servlet environment.
 
-
+## Output
 
 
