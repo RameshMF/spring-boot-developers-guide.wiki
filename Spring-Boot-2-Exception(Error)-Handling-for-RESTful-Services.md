@@ -2,8 +2,11 @@ In this article, we will learn how to handle exception for RESTful Services deve
 
 we can handle exceptions in REST API in the same way we handle them in the SpringMVC based web application—by using the @ExceptionHandler and @ControllerAdvice annotations. Instead of rendering a view, you can return ResponseEntity with the appropriate HTTP status code and exception details. 
 
-Instead of simply throwing an exception with the HTTP status code, it is better to provide more details about the issue, such as the error code, message, cause, etc.
+By default, Spring Boot provides a _/error_ mapping that handles all errors in a sensible way, and it is registered as a “global” error page in the servlet container. Rest clients, it produces a JSON response with details of the error, the HTTP status, and the exception message.
 
+Instead of simply throwing an exception with the HTTP status code, it is better to provide more details about the issue, such as the error code, message, cause, etc. In this example, we define a class annotated with @ControllerAdvice to customize the JSON document to return for a particular controller and/or exception type.
+
+## 1. What we'll build?
 We will develop a simple Spring Boot RESTful CRUD API employee management application and we will implement Exception(Error) Handling for these RESTful Services.
 
 ## 2. Tools and Technologies Used
