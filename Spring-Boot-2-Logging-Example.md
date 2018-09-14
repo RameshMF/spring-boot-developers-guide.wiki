@@ -2,10 +2,10 @@ In this article, we will discuss how to enable and configure logging in Spring B
 
 First, we will see how logging works in Spring Boot and then we will create a simple example to demonstrate the same.
 
-## Spring Boot 2 Logging Explanation
-Logging is a very important part of any application and it helps with debugging issues. Spring Boot, by default, includes _spring-boot-starter-logging_ as a transitive dependency for the spring-boot-starter module. By default, Spring Boot includes SLF4J along with Logback implementations. Spring Boot has a _LoggingSystem_ abstraction that automatically configures logging based on the logging configuration files available in the classpath.
+## Spring Boot 2 Logging Feature Overview
+Logging is a very important part of any application and it helps with debugging issues. Spring Boot, by default, includes _spring-boot-starter-logging_ as a transitive dependency for the _spring-boot-starter_ module. By default, Spring Boot includes SLF4J along with Logback implementations.
 
-If Logback is available, Spring Boot will choose it as the logging handler. You can easily configure logging levels within the application.properties file without having to create logging provider-specific configuration files such as _logback.xml_ or _log4j.properties_.
+If Logback is available, Spring Boot will choose it as the logging handler. You can easily configure logging levels within the _application.properties_ file without having to create logging provider-specific configuration files such as _logback.xml_ or _log4j.properties_.
 
 ```
 logging.level.org.springframework.web=INFO
@@ -65,6 +65,38 @@ If you want to use other logging libraries, such as _Log4J_ or _Log4j2_, instead
 </dependency>
 ```
 Now you can add the log4j.properties file to the root classpath, which Spring Boot will automatically use for logging.
+
+### Log Format
+The default log output from Spring Boot resembles the following example:
+```
+2014-03-05 10:57:51.112  INFO 45469 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet Engine: Apache Tomcat/7.0.52
+2014-03-05 10:57:51.253  INFO 45469 --- [ost-startStop-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2014-03-05 10:57:51.253  INFO 45469 --- [ost-startStop-1] o.s.web.context.ContextLoader            : Root WebApplicationContext: initialization completed in 1358 ms
+2014-03-05 10:57:51.698  INFO 45469 --- [ost-startStop-1] o.s.b.c.e.ServletRegistrationBean        : Mapping servlet: 'dispatcherServlet' to [/]
+2014-03-05 10:57:51.702  INFO 45469 --- [ost-startStop-1] o.s.b.c.embedded.FilterRegistrationBean  : Mapping filter: 'hiddenHttpMethodFilter' to: [/*]
+````
+The following items are output:
+
+* Date and Time: Millisecond precision and easily sortable.
+* Log Level: ERROR, WARN, INFO, DEBUG, or TRACE.
+* Process ID.
+* A --- separator to distinguish the start of actual log messages.
+* Thread name: Enclosed in square brackets (may be truncated for console output).
+* Logger name: This is usually the source class name (often abbreviated).
+* The log message.
+
+### Console Output
+The default log configuration echoes messages to the console as they are written. By default, ERROR-level, WARN-level, and INFO-level messages are logged. You can also enable a “debug” mode by starting your application with a --debug flag.
+```
+$ java -jar myapp.jar --debug
+```
+You can also specify _debug=true_ in your _application.properties_.
+
+When the debug mode is enabled, a selection of core loggers (embedded container, Hibernate, and Spring Boot) are configured to output more information. Enabling the debug mode does not configure your application to log all messages with DEBUG level.
+### File Output
+By default, Spring Boot logs only to the console and does not write log files. If you want to write log files in addition to the console output, you need to set a _logging.file_ or _logging.path_ property (for example, in your application.properties).
+
+So far we understood, how logging works in Spring Boot and default configurations. Now it's time to use Spring Boot 2 logging feature in our project so let's create an example to demonstrate how to use Spring Boot 2 logging feature.
 
 ## Simple Spring Boot 2 logging Application
 
@@ -261,8 +293,9 @@ public class ArticleController {
 	}
 }
 ```
+Note that we have added slf4j Logger and also added debug statements.
 ## The application.properties File
-Let's configure application.properties with logging properties. Open an application.properties file and add following logging configuration to it.
+Let's configure logging properties in application.properties file. Open an application.properties file and add following logging configuration to it.
 ```
 logging.level.org.springframework.web=INFO
 logging.level.org.hibernate=ERROR
@@ -280,6 +313,12 @@ You should see the list of articles in a JSON format.
 ```
 
 Note that _myapp.log_ file is created at your correct project location.
+## Customize Logging
+If you want to have more control over the logging configuration, create the logging provider specific configuration files in their default locations, which Spring Boot will automatically use.
+
+For example, if you place the logback.xml file in the root classpath, Spring Boot will automatically use it
+to configure the logging system.
+
 ## The logback.xml file
 Let's create a _logback.xml_ file in the root classpath(under resource folder), Spring Boot will automatically use it to configure the logging system.
 ```xml
@@ -306,4 +345,4 @@ Let's create a _logback.xml_ file in the root classpath(under resource folder), 
 	</root>
 </configuration>
 ```
-Rerun the application and _app.log_ file is generated at your current location.
+Re-run the application and _app.log_ file is generated at your current location.
