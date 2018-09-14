@@ -47,6 +47,7 @@ For example, if you place the _logback.xml_ file in the root classpath, Spring B
 	</root>
 </configuration>
 ```
+### Using Log4j2 for logging with Spring Boot
 If you want to use other logging libraries, such as _Log4J_ or _Log4j2_, instead of Logback, you can exclude _spring-boot-starter-logging_ and include the respective logging starter, as follows:
 ```xml
 <dependency>
