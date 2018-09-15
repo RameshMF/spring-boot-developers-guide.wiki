@@ -3,7 +3,7 @@ In this article, we will learn how to configure multiple datasources and connect
 As we know that Spring Boot autoconfiguration works out-of-the-box if you have a single database to work with and provides
 plenty of customization options through its properties. But if your application demands more control over the application configuration, you can turn off specific auto-configurations and configure the components by yourself.
 
-In this article, we will learn step by step how to use multiple databases in the same application. If you need to connect to multiple databases, you need to configure various Spring beans like DataSources, TransactionManagers, EntityManagerFactoryBeans, DataSourceInitializers, etc., explicitly.
+In this article, we will learn step by step how to use multiple databases in the same application. If we need to connect to multiple databases, we need to configure various Spring beans like DataSources, TransactionManagers, EntityManagerFactoryBeans, DataSourceInitializers, etc., explicitly.
 
 ## What we'll build?
 We will build a Spring Boot web application where the security data has been stored in one database/schema and order-related data has been stored in another database/schema.
