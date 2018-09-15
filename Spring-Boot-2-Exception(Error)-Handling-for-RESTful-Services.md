@@ -6,6 +6,17 @@ By default, Spring Boot provides a _/error_ mapping that handles all errors in a
 
 Instead of simply throwing an exception with the HTTP status code, it is better to provide more details about the issue, such as the error code, message, cause, etc. In this example, we define a class annotated with @ControllerAdvice to customize the JSON document to return for a particular controller and/or exception type.
 
+## Table of Contents
+1. What we'll build?
+2. Tools and Technologies Used
+3. Creating and Importing a Project
+4. The pom.xml File
+5. Create JPA Entity - Employee.java
+6. Create Spring JPA Repository - EmployeeRepository.java
+7. Create Spring Rest Controller - EmployeeController.java
+8. Exception(Error) Handling for RESTful Services
+9. Running Application via Application.java
+
 ## 1. What we'll build?
 We will develop a simple Spring Boot RESTful CRUD API employee management application and we will implement Exception(Error) Handling for these RESTful Services.
 
@@ -19,7 +30,7 @@ We will develop a simple Spring Boot RESTful CRUD API employee management applic
 
 ## 3. Creating and Importing a Project
 There are many ways to create a Spring Boot application. The simplest way is to use Spring Initializr at http://start.spring.io/, which is an online Spring Boot application generator.
-## Update pom.xml File
+## 4. The pom.xml File
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -84,7 +95,7 @@ There are many ways to create a Spring Boot application. The simplest way is to 
 	</build>
 </project>
 ```
-## Create JPA Entity - Employee.java
+## 5. Create JPA Entity - Employee.java
 ```java
 package net.guides.springboot2.springboot2jpacrudexample.model;
 
@@ -155,7 +166,7 @@ public class Employee {
 	
 }
 ```
-## Create Spring JPA Repository - EmployeeRepository.java
+## 6. Create Spring JPA Repository - EmployeeRepository.java
 ```java
 package net.guides.springboot2.springboot2jpacrudexample.model.repository;
 
@@ -169,7 +180,7 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long>{
 
 }
 ```
-## Create Spring Rest Controller - EmployeeController.java
+## 7. Create Spring Rest Controller - EmployeeController.java
 ```java
 package net.guides.springboot2.springboot2jpacrudexample.model.controller;
 
@@ -245,7 +256,7 @@ public class EmployeeController {
 }
 ```
 So far we have developer CRUD RESTful APIs for Employee resource. Now we will look into how to handle exception or error for above RESTFul APIs.
-## Exception(Error) Handling for RESTful Services
+## 8. Exception(Error) Handling for RESTful Services
 Spring Boot provida es good default implementation for exception handling for RESTful Services. Let’s quickly look at the default Exception Handling features provided by Spring Boot.
 ### Resource Not Present
 Heres what happens when you fire a request to resource not found: http://localhost:8080/some-dummy-url
@@ -343,7 +354,7 @@ public class GlobalExceptionHandler {
 	}
 }
 ```
-## Running Application via Application.java
+## 9. Running Application via Application.java
 This spring boot application has an entry point Java class called Application.java with the _public static void main(String[] args)_ method, which you can run to start the application.
 ```java
 package net.guides.springboot2.springboot2jpacrudexample;
