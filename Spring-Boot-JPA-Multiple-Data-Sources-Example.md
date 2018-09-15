@@ -44,7 +44,7 @@ Next, Unzip the downloaded zip file and import it into your favorite IDE.
 Following is the packing structure -
 
 ## 5. The pom.xml File
-```java
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -152,18 +152,40 @@ public class SpringbootMultipleDatasourcesApplication {
 Once we have turned off AutoConfigurations, we need to enable TransactionManagement explicitly by using the  @EnableTransactionManagement annotation.
 
 ## Configure Multiple Datasource Properties
-Let's configure the datasource properties. Configure the Security and Orders database connection parameters in the application.properties file.
+### H2 Database Configuration
+Let's configure the H2 datasource properties. Configure the Security and Orders database connection parameters in the application.properties file.
+```
+debug=true
+
+datasource.security.driver-class-name=org.h2.Driver
+datasource.security.url=jdbc:h2:mem:securitydb;DB_CLOSE_DELAY=-1
+datasource.security.username=sa
+datasource.security.password=
+
+datasource.security.initialize=true
+
+datasource.orders.driver-class-name=org.h2.Driver
+datasource.orders.url=jdbc:h2:mem:ordersdb;DB_CLOSE_DELAY=-1
+datasource.orders.username=sa
+datasource.orders.password=
+
+datasource.orders.initialize=true
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+```
+We are using an h2 database to quickly set up the application, you can also MySQL database by replacing below configuration in application.properties file.
 ```property
 
 datasource.security.driver-class-name=com.mysql.jdbc.Driver
-datasource.security.url=jdbc:mysql://localhost:3306/test
+datasource.security.url=jdbc:mysql://localhost:3306/securitydb
 datasource.security.username=root
 datasource.security.password=root
 
 datasource.security.initialize=true
 
 datasource.orders.driver-class-name=com.mysql.jdbc.Driver
-datasource.orders.url=jdbc:mysql://localhost:3306/orders
+datasource.orders.url=jdbc:mysql://localhost:3306/ordersdb
 datasource.orders.username=root
 datasource.orders.password=root
 
