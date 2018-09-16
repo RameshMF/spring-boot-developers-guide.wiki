@@ -7,7 +7,17 @@ As we know that Spring Boot provides the @DataJpaTest annotation to test the per
 
 Let's see how to test the Spring Data JPA repositories in a Spring Boot application. Let's develop a simple Spring boot maven project to demonstrate testing or Spring Data JPA repositories.
 
-## Tools and Technologies Used
+## Table of contents
+1. Tools and Technologies Used
+2. Creating and Importing a Project
+3. Packaging Structure
+4. Add Spring Boot starter dependencies - pom.xml
+5. Create JPA Entity - Employee.java
+6. Create Spring JPA Repository - EmployeeRepository.java
+7. Testing Spring Data JPA Repositories Using @DataJpaTest
+8. Running Tests
+
+## 1. Tools and Technologies Used
 * Spring Boot - 2.0.4.RELEASE
 * JDK - 1.8 or later
 * Spring Framework - 5.0.8 RELEASE
@@ -17,7 +27,7 @@ Let's see how to test the Spring Data JPA repositories in a Spring Boot applicat
 * Maven - 3.2+
 * IDE - Eclipse or Spring Tool Suite (STS)
 
-## 3. Creating and Importing a Project
+## 2. Creating and Importing a Project
 There are many ways to create a Spring Boot application. The simplest way is to use Spring Initializr at http://start.spring.io/, which is an online Spring Boot application generator.
 
 Look at the above diagram, we have specified following details:
@@ -34,10 +44,10 @@ Look at the above diagram, we have specified following details:
 Once, all the details are entered, click on Generate Project button will generate a spring boot project and downloads it.
 Next, Unzip the downloaded zip file and import it into your favorite IDE.
 
-## 4. Packaging Structure
+## 3. Packaging Structure
 Following is the packing structure of our Employee Management Application -
 
-## The pom.xml File
+## 4. The pom.xml File
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -97,7 +107,7 @@ Following is the packing structure of our Employee Management Application -
 	</build>
 </project>
 ```
-Create JPA Entity - Employee.java
+## 5. Create JPA Entity - Employee.java
 ```java
 package net.guides.springboot2.springboottestingexamples.model;
 
@@ -168,7 +178,7 @@ public class Employee {
 	
 }
 ```
-## Create Spring JPA Repository - EmployeeRepository.java
+## 6. Create Spring JPA Repository - EmployeeRepository.java
 ```java
 package net.guides.springboot2.springboottestingexamples.repository;
 
@@ -182,7 +192,7 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long>{
 	Employee findByFirstName(String username);
 }
 ```
-## Testing Spring Data JPA Repositories Using @DataJpaTest
+## 7. Testing Spring Data JPA Repositories Using @DataJpaTest
 Let's test EmployeeRepository using the @DataJpaTest annotation.
 ### EmployeeRepositoryTests.java
 ```java
@@ -237,50 +247,62 @@ public class EmployeeRepositoryTests {
 	}
 }
 ```
-## Running Tests
-When you run EmployeeRepositoryTests, Spring Boot will autoconfigure the H2 in-memory embedded database (as you have the H2 database driver in the classpath) and run the tests.
-
-If you want to run the tests against the actual registered database, you can annotate the test with _@AutoConfigureTestDatabase(replace=Replace.NONE)_, which will use the registered DataSource instead of an in-memory datasource. You can use Replace.AUTO_CONFIGURED to replace autoconfigured DataSource and use Replace.ANY (the default) to replace any datasource bean that’s autoconfigured or explicitly defined.
-
-The @DataJpaTest tests are transactional and rolled back at the end of each test by default. You can disable this default rollback behavior for a single test or for an entire test class by annotating with @Transactional(propagation = Propagation.NOT_SUPPORTED).
-
-The @DataJpaTest annotation also autoconfigures TestEntityManager, which is an alternative to the JPA EntityManager to be used in JPA tests.
+By default, data JPA tests are transactional and roll back at the end of each test.If that is not what you want, you can disable transaction management for a test or for the whole class as follows:
 ```java
-package net.guides.springboot2.springboottestingexamples;
-
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-
 import org.junit.Test;
 import org.junit.runner.RunWith;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
-import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
 import org.springframework.test.context.junit4.SpringRunner;
-
-import net.guides.springboot2.springboottestingexamples.model.Employee;
-import net.guides.springboot2.springboottestingexamples.repository.EmployeeRepository;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
 @RunWith(SpringRunner.class)
 @DataJpaTest
-public class EmployeeRepositoryTests {
+@Transactional(propagation = Propagation.NOT_SUPPORTED)
+public class ExampleNonTransactionalTests {
 
-	@Autowired
-	private EmployeeRepository employeeRepository;
+}
+```
+
+
+## 8. Running Tests
+When you run EmployeeRepositoryTests, Spring Boot will autoconfigure the H2 in-memory embedded database (as you have the H2 database driver in the classpath) and run the tests.
+```java
+@RunWith(SpringRunner.class)
+@DataJpaTest
+@AutoConfigureTestDatabase(replace=Replace.NONE)
+public class ExampleRepositoryTests {
+	// ...
+}
+```
+### @DataJpaTest with TestEntityManager
+Data JPA tests may also inject a TestEntityManager bean, which provides an alternative to the standard JPA EntityManager that is specifically designed for tests. If you want to use TestEntityManager outside of @DataJpaTest instances, you can also use the @AutoConfigureTestEntityManager annotation. A JdbcTemplate is also available if you need that. The following example shows the @DataJpaTest annotation in use:
+```java
+package net.guides.springboot2.springboottestingexamples;
+
+import org.junit.*;
+import org.junit.runner.*;
+import org.springframework.boot.test.autoconfigure.orm.jpa.*;
+
+import static org.assertj.core.api.Assertions.*;
+
+@RunWith(SpringRunner.class)
+@DataJpaTest
+public class ExampleRepositoryTests {
 
 	@Autowired
 	private TestEntityManager entityManager;
-	
+
+	@Autowired
+	private UserRepository repository;
+
 	@Test
-	public void testSaveEmployee() {
-		
-		Employee employee = new Employee("admin", "admin", "admin@gmail.com");
-		Integer id = entityManager.persistAndGetId(employee, Integer.class);
-		assertNotNull(id);
-		Employee employee2 = employeeRepository.findByFirstName("admin");
-		assertNotNull(employee);
-		assertEquals(employee2.getFirstName(), employee.getFirstName());
-		assertEquals(employee2.getLastName(), employee.getLastName());
-	}	
+	public void testExample() throws Exception {
+		this.entityManager.persist(new User("sboot", "1234"));
+		User user = this.repository.findByUsername("sboot");
+		assertThat(user.getUsername()).isEqualTo("sboot");
+		assertThat(user.getVin()).isEqualTo("1234");
+	}
+
 }
 ```
