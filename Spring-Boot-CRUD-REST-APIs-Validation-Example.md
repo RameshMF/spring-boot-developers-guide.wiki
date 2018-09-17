@@ -27,12 +27,12 @@ Let's demonstrate how to do bean validation with an example.
 We will develop a simple Spring Boot RESTful CRUD APIs for Employee resource and we will implement bean validation using Hibernate Validator
 
 ## 2. Tools and Technologies Used
-Spring Boot - 2.0.4.RELEASE
-JDK - 1.8 or later
-Spring Framework - 5.0.8 RELEASE
-Hibernate - 5.2.17.Final
-Maven - 3.2+
-MySQL
+* Spring Boot - 2.0.5.RELEASE
+* JDK - 1.8 or later
+* Spring Framework - 5.0.8 RELEASE
+* Hibernate - 5.2.17.Final
+* Maven - 3.2+
+* MySQL
 IDE - Eclipse or Spring Tool Suite (STS)
 ## 3. Creating and Importing a Project
 There are many ways to create a Spring Boot application. The simplest way is to use Spring Initializr at http://start.spring.io/, which is an online Spring Boot application generator.
@@ -236,7 +236,7 @@ spring.datasource.password = root
 
 spring.jpa.properties.hibernate.dialect = org.hibernate.dialect.MySQL5InnoDBDialect
 spring.jpa.hibernate.ddl-auto = update
-``
+```
 ## 7. Create Spring Rest Controller - EmployeeController.java
 ### Enabling Validation on the Resource
 Add @Valid in addition to @RequestBody.
