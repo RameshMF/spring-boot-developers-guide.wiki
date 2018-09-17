@@ -7,17 +7,17 @@ Let's create a simple maven based Spring boot 2 project using
 ## 1. What we'll build?
 We will develop a simple Spring Boot application and we will do Rest API testing using JUnit 5.
 ## 2. Tools and Technologies Used
-Spring Boot - 2.0.5.RELEASE
-JDK - 1.8 or later
-Spring Framework - 5.0.8 RELEASE
-Maven - 3.2+
-JUnit 5
+* Spring Boot - 2.0.5.RELEASE
+* JDK - 1.8 or later
+* Spring Framework - 5.0.8 RELEASE
+* Maven - 3.2+
+* JUnit 5
 IDE - Eclipse or Spring Tool Suite (STS)
 ## 3. Creating and Importing a Project
 There are many ways to create a Spring Boot application. The simplest way is to use Spring Initializr at http://start.spring.io/, which is an online Spring Boot application generator.
 Create project packaging structure as per below diagram:
 
-4. Update pom.xml File
+## 4. Update pom.xml File
 
 Firstly, let’s discuss the main Maven dependencies of Spring Boot that supports JUnit 5:
 ```xml
@@ -134,7 +134,7 @@ Let's put together and complete pom.xml looks:
 	</build>
 </project>
 ```
-## Create Spring Rest Controller - MessageController.java
+## 5. Create Spring Rest Controller - MessageController.java
 ```java
 package net.guides.springboot2.springboot2junit5example.controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -150,7 +150,7 @@ public class MessageController {
 
 }
 ```
-## Test MessageController Using JUnit 5
+## 6. Test MessageController Using JUnit 5
 ```java
 package net.guides.springboot2.springboot2junit5example;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -188,7 +188,7 @@ The SpringExtension class integrates the Spring TestContext Framework into JUnit
 
 In the above example, we have used few JUnit 5 annotations like @Test, @DisplayName.
 
-## Running JUnit 5 and Spring Boot Tests
+## 7. Running JUnit 5 and Spring Boot Tests
 This is a maven based project so execute tests in IDE by right click project -> run as maven test will produce the following output:
 
 
