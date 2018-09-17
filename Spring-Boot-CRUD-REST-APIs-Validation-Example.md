@@ -8,24 +8,25 @@ Spring Boot provides default implementation for handling errors and validations 
 * Field validations/Bean validations
 
 Let's demonstrate how to do bean validation with an example.
-## Spring Boot CRUD REST APIs Validation Example
 
 ## Table of Contents
+
 1. What we'll build?
 1. Tools and Technologies Used
 1. Creating and Importing a Project
 1. The pom.xml File
-1. Create JPA Entity - Employee.java
+1. Create JPA Entity and Implementing Validations on the Bean - Employee.java
 1. Create Spring JPA Repository - EmployeeRepository.java
-1. Create Spring Rest Controller - EmployeeController.java
+1. Create Spring Rest Controller and Enable Validation on Controller - EmployeeController.java
 1. Exception(Error) Handling for RESTful Services
 1. Running Application via Application.java
 1. Testing via Postman Client
 1. Source code on GitHub
-1. What we'll build?
+
+## 1. What we'll build?
 We will develop a simple Spring Boot RESTful CRUD APIs for Employee resource and we will implement bean validation using Hibernate Validator
 
-2. Tools and Technologies Used
+## 2. Tools and Technologies Used
 Spring Boot - 2.0.4.RELEASE
 JDK - 1.8 or later
 Spring Framework - 5.0.8 RELEASE
@@ -214,19 +215,28 @@ Let’s add a few validations to the employee bean.Note that we are using @NotNu
 The next, we will create Spring Data JPA repository - EmployeeRepository.java
 
 ## 6. Create Spring JPA Repository - EmployeeRepository.java
-package net.guides.springboot2.springboot2jpacrudexample.model.repository;
+```java
+	package net.guides.springboot.springbootcrudrestapivalidation.repository;
+	
+	import org.springframework.data.jpa.repository.JpaRepository;
+	import org.springframework.stereotype.Repository;
+	
+	import net.guides.springboot.springbootcrudrestapivalidation.model.Employee;
+	
+	@Repository
+	public interface EmployeeRepository extends JpaRepository<Employee, Long>{
+	
+	}
+```
+### application.properties
+```
+spring.datasource.url = jdbc:mysql://localhost:3306/employees?useSSL=false
+spring.datasource.username = root
+spring.datasource.password = root
 
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
-
-import net.guides.springboot2.springboot2jpacrudexample.model.Employee;
-
-@Repository
-public interface EmployeeRepository extends JpaRepository<Employee, Long>{
-
-}
-Once entity and repository are in place then we will create Spring Rest Controller - EmployeeController.java
-
+spring.jpa.properties.hibernate.dialect = org.hibernate.dialect.MySQL5InnoDBDialect
+spring.jpa.hibernate.ddl-auto = update
+``
 ## 7. Create Spring Rest Controller - EmployeeController.java
 ### Enabling Validation on the Resource
 Add @Valid in addition to @RequestBody.
@@ -319,7 +329,7 @@ Let’s quickly look at the default Exception Handling features provided by Spri
 
 Resource Not Present
 Heres what happens when you fire a request to a resource not found: http://localhost:8080/some-dummy-url
-
+```json
 {
   "timestamp": 1512713804164,
   "status": 404,
@@ -327,6 +337,7 @@ Heres what happens when you fire a request to a resource not found: http://local
   "message": "No message available",
   "path": "/some-dummy-url"
 }
+```
 That's a cool error response. It contains all the details that are typically needed.
 
 ### What happens when we throw an Exception?
