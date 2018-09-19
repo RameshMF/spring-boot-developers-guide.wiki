@@ -95,7 +95,20 @@ diagram here
 </project>
 ```
 Let's create Message POJO class with few service class for demonstration. In this example, we are sending messages using different services like SMSService, TwitterService and MAILService.
+## Message.java
+```java
+package net.guides.springboot2.springboot2xmlconfig.model;
 
+public class Message {
+	private int id;
+	private String message;
+	public Message(int id, String message) {
+		super();
+		this.id = id;
+		this.message = message;
+	}
+}
+```
 ## MessageService.java
 ```java
 public interface MessageService {
