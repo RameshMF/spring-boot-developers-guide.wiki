@@ -782,7 +782,7 @@ Let's understand all the annotations used in the UserController
 * @PathVariable - annotation is used to bind a path variable with a method parameter.
 
 ## 10. Running the Application
-We have successfully developer all the CRUD Rest api for User model. now it's time to deploy our application in servlet container(embedded tomcat).
+We have successfully developed all the CRUD Rest api for User model. now it's time to deploy our application in servlet container(embedded tomcat).
 Two ways we can start the standalone Spring boot application.
 1.  From root directory of the application and type the following command to run it -
 ```
