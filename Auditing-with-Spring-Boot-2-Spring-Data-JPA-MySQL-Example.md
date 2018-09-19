@@ -6,6 +6,8 @@ Instead of writing code manually on each save, update or delete operation why no
 
 In this example, we will create a common generic Auditable abstract class with audit fields so that any entity can extends it to use auditing.
 
+If you are auditing multiple entities then it is common practice to extract common fields with abstract class and extend it. So instead of creating createdBy, createdDate, lastModifiedBy, and lastModifiedDate properties in each entity, we can move the createdBy, createdDate, lastModifiedBy, lastModifiedDate properties to a base class, Auditable, and annotate this base class with @MappedSuperClass. Later, we can use the Auditable class in other audited entities.
+
 
 ## Table of Contents
 1. What we’ll build
@@ -149,12 +151,77 @@ Change the above configuration such as JDBC URL, username and password as per yo
 ## 7. Create Generic Auditable Class with Spring Data Annotations @CreatedBy, @CreatedDate, @LastModifiedBy, and @LastModifiedDate
 
 If you are auditing multiple entities then it is common practice to extract common fields with abstract class and extend it. So instead of creating createdBy, createdDate, lastModifiedBy, and lastModifiedDate properties in each entity, we can move the createdBy, createdDate, lastModifiedBy, lastModifiedDate properties to a base class, Auditable, and annotate this base class with @MappedSuperClass. Later, we can use the Auditable class in other audited entities.
-## 7. Create a JPA Entity with Spring Data Annotations @CreatedBy, @CreatedDate, @LastModifiedBy, and @LastModifiedDate - User.java
 ```java
-package net.guides.springboot.springboot2jpaauditing.model;
+package net.guides.springboot.springboot2jpaauditing.audit;
+
+import static javax.persistence.TemporalType.TIMESTAMP;
 
 import java.util.Date;
 
+import javax.persistence.EntityListeners;
+import javax.persistence.MappedSuperclass;
+import javax.persistence.Temporal;
+
+import org.springframework.data.annotation.CreatedBy;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedBy;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+
+@MappedSuperclass
+@EntityListeners(AuditingEntityListener.class)
+public abstract class Auditable<U> {
+
+    @CreatedBy
+    protected U createdBy;
+
+    @CreatedDate
+    @Temporal(TIMESTAMP)
+    protected Date createdDate;
+
+    @LastModifiedBy
+    protected U lastModifiedBy;
+
+    @LastModifiedDate
+    @Temporal(TIMESTAMP)
+    protected Date lastModifiedDate;
+
+    public U getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(U createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Date getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Date createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public U getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(U lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Date getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Date lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+}
+```
+## 7. Create a JPA Entity which extends Auditable Class - User.java
+```java
+package net.guides.springboot.springboot2jpaauditing.model;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -163,19 +230,15 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Table;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
 
-import org.springframework.data.annotation.CreatedBy;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedBy;
-import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+
+import net.guides.springboot.springboot2jpaauditing.audit.Auditable;
 
 @Entity
 @Table(name = "users")
 @EntityListeners(AuditingEntityListener.class)
-public class User {
+public class User extends Auditable<String> {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO)
@@ -190,23 +253,6 @@ public class User {
 	@Column(name = "email_address", nullable = false)
 	private String emailId;
 
-	@Column(name = "created_at", nullable = false)
-	@CreatedDate
-	@Temporal(TemporalType.TIMESTAMP)
-	private Date createdAt;
-
-	@Column(name = "created_by", nullable = false)
-	@CreatedBy
-	private String createdBy;
-
-	@Column(name = "updated_at", nullable = false)
-	@LastModifiedDate
-	@Temporal(TemporalType.TIMESTAMP)
-	private Date updatedAt;
-
-	@Column(name = "updated_by", nullable = false)
-	@LastModifiedBy
-	private String updatedby;
 
 	public long getId() {
 		return id;
@@ -239,39 +285,8 @@ public class User {
 	public void setEmailId(String emailId) {
 		this.emailId = emailId;
 	}
-
-	public Date getCreatedAt() {
-		return createdAt;
-	}
-
-	public void setCreatedAt(Date createdAt) {
-		this.createdAt = createdAt;
-	}
-
-	public String getCreatedBy() {
-		return createdBy;
-	}
-
-	public void setCreatedBy(String createdBy) {
-		this.createdBy = createdBy;
-	}
-
-	public Date getUpdatedAt() {
-		return updatedAt;
-	}
-
-	public void setUpdatedAt(Date updatedAt) {
-		this.updatedAt = updatedAt;
-	}
-
-	public String getUpdatedby() {
-		return updatedby;
-	}
-
-	public void setUpdatedby(String updatedby) {
-		this.updatedby = updatedby;
-	}
 }
+
 ```
 
 Let's understand important JPA Auditing annotations:
@@ -375,7 +390,7 @@ Note that, we have annotated the interface with @Repository annotation. This tel
 ## 9. Creating UserController(Contains REST APIs)
 Now, it's time to create CRUD Rest APIs for User model.
 ```java
-package com.companyname.springbootcrudrest.controller;
+package net.guides.springboot.springboot2jpaauditing.controller;
 
 import java.util.Date;
 import java.util.HashMap;
@@ -395,9 +410,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.companyname.springbootcrudrest.exception.ResourceNotFoundException;
-import com.companyname.springbootcrudrest.model.User;
-import com.companyname.springbootcrudrest.repository.UserRepository;
+import net.guides.springboot.springboot2jpaauditing.exception.ResourceNotFoundException;
+import net.guides.springboot.springboot2jpaauditing.model.User;
+import net.guides.springboot.springboot2jpaauditing.repository.UserRepository;
 
 @RestController
 @RequestMapping("/api/v1")
@@ -416,7 +431,7 @@ public class UserController {
 	public ResponseEntity<User> getUserById(
 			@PathVariable(value = "id") Long userId) throws ResourceNotFoundException {
 		User user = userRepository.findById(userId)
-        .orElseThrow(() -> new ResourceNotFoundException("User", "id", userId));
+        .orElseThrow(() -> new ResourceNotFoundException("User not found :: " + userId));
 		return ResponseEntity.ok().body(user);
 	}
 
@@ -430,21 +445,21 @@ public class UserController {
 			@PathVariable(value = "id") Long userId,
 			@Valid @RequestBody User userDetails) throws ResourceNotFoundException {
 		User user = userRepository.findById(userId)
-		        .orElseThrow(() -> new ResourceNotFoundException("User", "id", userId));
+		        .orElseThrow(() -> new ResourceNotFoundException("User not found :: " + userId));
 		
 		user.setEmailId(userDetails.getEmailId());
 		user.setLastName(userDetails.getLastName());
 		user.setFirstName(userDetails.getFirstName());
-		user.setUpdatedAt(new Date());
+		user.setLastModifiedDate(new Date());
 		final User updatedUser = userRepository.save(user);
 		return ResponseEntity.ok(updatedUser);
 	}
 
-	@DeleteMapping("/user/{id}")
+	@DeleteMapping("/users/{id}")
 	public Map<String, Boolean> deleteUser(
-			@PathVariable(value = "id") Long userId) throws Exception {
+			@PathVariable(value = "id") Long userId) throws ResourceNotFoundException {
 		User user = userRepository.findById(userId)
-		        .orElseThrow(() -> new ResourceNotFoundException("User", "id", userId));
+		        .orElseThrow(() -> new ResourceNotFoundException("User not found :: " + userId));
 
 		userRepository.delete(user);
 		Map<String, Boolean> response = new HashMap<>();
@@ -464,11 +479,5 @@ Let's understand all the annotations used in the UserController
 * @PathVariable - annotation is used to bind a path variable with a method parameter.
 
 ## 10. Running the Application
-We have successfully developer all the CRUD Rest api for User model. now it's time to deploy our application in servlet container(embedded tomcat).
-Two ways we can start the standalone Spring boot application.
-1.  From root directory of the application and type the following command to run it -
-```
-$ mvn spring-boot:run
-```
-2. From your IDE, run the SpringBootCrudRestApplication.main() method as a standalone Java class that will start the embedded Tomcat server on port 8080 and point the browser to http://localhost:8080/.
+From your IDE, run the Springboot2JpaAuditingApplication.main() method as a standalone Java class that will start the embedded Tomcat server on port 8080 and point the browser to http://localhost:8080/.
 13. Test Using Postman Client
