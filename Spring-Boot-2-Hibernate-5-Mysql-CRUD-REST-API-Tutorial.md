@@ -197,8 +197,9 @@ Following five REST APIs (Controller handler methods) are created for User resou
 * Spring Framework - 5.0.8 RELEASE
 * Hibernate - 5.2.17.Final
 * Maven - 3.2+
-* JPA
+* Spring Data JPA - 2.0.10 RELEASE
 * IDE - Eclipse or Spring Tool Suite (STS)
+* MYSQL - 5.1.47
 
 ## 3. Creating and Importing a Project
 There are many ways to create a Spring Boot application. The simplest way is to use Spring Initializr at http://start.spring.io/, which is an online Spring Boot application generator.
