@@ -63,8 +63,7 @@ Okay, this is nice for a quick demo. But in our actual projects, we may want to 
 Now it's time to see how to customize the default Spring Security autoconfiguration to meet your needs.
 
 ## What we’ll build
-We will develop step by step message stroing Spring MVC web application(securing with spring security) using spring boot, spring MVC, role-based spring security, JPA, thymeleaf, and MySQL. Finally we will come to know how Spring Security in Spring Boot application became easier with its autoconfiguration features.
-
+We will develop step by step message stroing Spring MVC web application(securing with spring security) using spring boot, spring MVC, role-based spring security, JPA, thymeleaf, and MySQL.
 ## Tools and Technologies Used
 * Spring Boot - 2.0.4.RELEASE
 * JDK - 1.8 or later
@@ -681,6 +680,26 @@ spring.jpa.show-sql=true
 #security.user.role=USER,ADMIN
 
 ```
+## Persistent Tokens
+We will implement Spring Security Remember-Me feature, which can be used to store the generated tokens in a persistent storage such as a database. The persistent tokens approach is implemented using org.springframework.security.web.authentication.rememberme.
+
+PersistentTokenBasedRememberMeServices, which internally uses the PersistentTokenRepository interface to store the tokens.
+
+Spring provides the following two implementations of PersistentTokenRepository out-of-the-box.
+* InMemoryTokenRepositoryImpl can be used to store tokens in-memory (not recommended for production use).
+* JdbcTokenRepositoryImpl can be used to store tokens in a database.
+
+The JdbcTokenRepositoryImpl stores the tokens in the persistent_logins table.
+### persistent_logins table
+```sql
+create table persistent_logins
+(
+username varchar(64) not null,
+series varchar(64) primary key,
+token varchar(64) not null,
+last_used timestamp not null
+);
+```
 Now that we have all the configuration ready, it’s time to create views using Thymeleaf.
 
 ## Thymeleaf layout View
@@ -989,8 +1008,23 @@ Two ways we can start the standalone Spring boot application.
 ```
 $ mvn spring-boot:run
 ```
-2. From your IDE, run the SpringBootCrudRestApplication.main() method as a standalone Java class that will start the embedded Tomcat server on port 8080 and point the browser to http://localhost:8080/.
+2. From your IDE, run the SpringbootThymeleafSecurityDemoApplication.main() method as a standalone Java class that will start the embedded Tomcat server on port 8080 and point the browser to http://localhost:8080/.
+```java
+package net.javaguides.springbootsecurity;
 
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class SpringbootThymeleafSecurityDemoApplication
+{
+	public static void main(String[] args)
+	{
+		SpringApplication.run(SpringbootThymeleafSecurityDemoApplication.class, args);
+	}
+
+}
+```
 Run the application and go to http://localhost:8080. You will be redirected to the index page:
 
 click on any link will redirect to login page. After submitting the valid credentials (such as admin@gmail.com/admin), you
