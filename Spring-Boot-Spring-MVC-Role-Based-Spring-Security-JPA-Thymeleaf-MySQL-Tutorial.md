@@ -15,16 +15,27 @@ In this tutorial, we will use Java-based configuration support for security. Usi
 3. Tools and Technologies Used
 4. Database Design for Role Based Spring Security
 5. Creating and Importing a Project
-5. Packaging Structure
-6. Configuring MySQL Database
-7. Create a JPA Entity called User.java
-8. Create Spring Data JPA Repository - UserRepository.java
-9. Exception(Error) Handling for RESTful Services
-10. Creating UserController(Contains REST APIs)
-11. Running the Application
-12. Unit Testing REST APIs
-12. Test Using Postman Client
-## Spring Security with its autoconfiguration features
+6. Packaging Structure
+7. The pom.xml File
+8. Create the JPA entities called Users, Roles and Message
+9. Spring Data JPA Repository Interface - UserRepository.java
+10. Spring Data JPA Repository Interface - MessageRepository.java
+11. UserDetailsService Implementation
+12. Customized Spring Security Configuration Extending WebSecurityConfigurerAdapter
+13. Spring WebMVC Configuration
+14. MySQL Configuration - application.properties
+15. Implementing the Remember-Me Feature
+16. Persistent Tokens
+17. Thymeleaf layout View
+18. Thymeleaf Login View
+19. Thymeleaf Userhome View
+20. Thymeleaf Adminhome View
+21. Index View
+22. Sample data for Users and Roles - src/main/resources/data.sql
+23. Running Application
+24. Demo
+
+## 1. Spring Security with its autoconfiguration features
 Before moving to secure actual projects, let's discuss spring boot provided autoconfiguration of spring security for a quick start.
 
 Adding the Spring Security Starter (spring-boot-starter-security) to a Spring Boot application will:
@@ -62,9 +73,9 @@ Okay, this is nice for a quick demo. But in our actual projects, we may want to 
 
 Now it's time to see how to customize the default Spring Security autoconfiguration to meet your needs.
 
-## What we’ll build
+## 2. What we’ll build
 We will develop step by step message stroing Spring MVC web application(securing with spring security) using spring boot, spring MVC, role-based spring security, JPA, thymeleaf, and MySQL.
-## Tools and Technologies Used
+## 3. Tools and Technologies Used
 * Spring Boot - 2.0.4.RELEASE
 * JDK - 1.8 or later
 * Spring Framework - 5.0.8 RELEASE
@@ -76,12 +87,12 @@ We will develop step by step message stroing Spring MVC web application(securing
 * Spring Security - 5.0.7 RELEASE
 * Thymeleaf-Spring5 - 3.0.9 RELEASE
 
-## Database Design for Role Based Spring Security 
+## 4. Database Design for Role Based Spring Security 
 First, we’ll create the database tables as below to store users and roles.
 
 diagram here
 
-## 3. Creating and Importing a Project
+## 5. Creating and Importing a Project
 There are many ways to create a Spring Boot application. The simplest way is to use Spring Initializr at http://start.spring.io/, which is an online Spring Boot application generator.
 
 Look at the above diagram, we have specified following details:
@@ -99,12 +110,12 @@ Look at the above diagram, we have specified following details:
 Once, all the details are entered, click on Generate Project button will generate a spring boot project and downloads it.
 Next, Unzip the downloaded zip file and import it into your favorite IDE.
 
-## 4. Packaging Structure
+## 6. Packaging Structure
 Following is the packing structure for your reference -
 
 diagram here
 
-## The pom.xml File
+## 7. The pom.xml File
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
@@ -188,7 +199,7 @@ diagram here
 ```
 Note that we have used Spring Data JPA starter to talk to MySQL database.
 
-## Create the JPA entities called Users, Roles and Message
+## 8. Create the JPA entities called Users, Roles and Message
 ### User JPA Entity
 ```java
 package net.javaguides.springbootsecurity.entities;
@@ -420,7 +431,7 @@ public class Message {
 ```
 Next, create the Spring Data JPA repository for the user entity.
 
-## Spring Data JPA Repository Interface - UserRepository.java
+## 9. Spring Data JPA Repository Interface - UserRepository.java
 ```java
 package net.javaguides.springbootsecurity.repositories;
 
@@ -438,7 +449,7 @@ public interface UserRepository extends JpaRepository<User, Integer>
 }
 ```
 Next, create the Spring Data JPA repository for the Message entity.
-## Spring Data JPA Repository Interface - MessageRepository.java
+## 10. Spring Data JPA Repository Interface - MessageRepository.java
 ```java
 package net.javaguides.springbootsecurity.repositories;
 
@@ -455,7 +466,7 @@ public interface MessageRepository extends JpaRepository<Message, Integer>{
 }
 ```
 Spring Security uses the UserDetailsService interface, which contains the loadUserByUsername(String username) method to look up UserDetails for a given username. The UserDetails interface represents an authenticated user object and Spring Security provides an out-of-thebox implementation of org.springframework.security.core.userdetails.User.Now we  implement a UserDetailsService to get UserDetails from database.
-## UserDetailsService Implementation
+## 11. UserDetailsService Implementation
 ```java
 package net.javaguides.springbootsecurity.security;
 
@@ -503,7 +514,7 @@ Spring Boot implemented the default Spring Security autoconfiguration in Securit
 
 Now we’ll create a configuration class that extends WebSecurityConfigurerAdapter to customize the default Spring Security configuration.
 
-## Customized Spring Security Configuration Extending WebSecurityConfigurerAdapter
+## 12. Customized Spring Security Configuration Extending WebSecurityConfigurerAdapter
 ```java
 package net.javaguides.springbootsecurity.config;
 
@@ -609,7 +620,7 @@ Add the following dependency to use the Thymeleaf Spring Security dialect.
 ```
 Now we need to create a configuration class for providing MVC configuration.
 
-## Spring WebMVC Configuration
+## 13. Spring WebMVC Configuration
 ```java
 package net.javaguides.springbootsecurity.config;
 
@@ -659,7 +670,7 @@ public class WebConfig implements WebMvcConfigurer
 ```
 Note that we have configured view controllers to specify which view to render for which URL. Also, it registers SpringSecurityDialect to enable using the Thymeleaf Spring Security dialect.
 
-## MySQL Configuration - application.properties
+## 14. MySQL Configuration - application.properties
 ```
 
 ################### DataSource Configuration ##########################
@@ -680,7 +691,19 @@ spring.jpa.show-sql=true
 #security.user.role=USER,ADMIN
 
 ```
-## Persistent Tokens
+## 15. Implementing the Remember-Me Feature
+Spring Security provides the Remember-Me feature so that applications can remember the identity of a user between sessions. To use the Remember-Me functionality, you just need to send the HTTP parameter remember-me.
+```html
+<input type="checkbox" name="remember-me"> Remember Me
+```
+Spring Security provides the following two implementations of the Remember-Me feature out-of-the-box:
+* Simple hash-based token as a cookie—This approach creates a token by hashing the user identity information and setting it as a cookie on the client browser.
+
+* Persistent token—This approach uses a persistent store like a relational database to store the tokens.
+
+In this tutorial, we will use Persistent token approach.
+
+## 16. Persistent Tokens
 We will implement Spring Security Remember-Me feature, which can be used to store the generated tokens in a persistent storage such as a database. The persistent tokens approach is implemented using org.springframework.security.web.authentication.rememberme.
 
 PersistentTokenBasedRememberMeServices, which internally uses the PersistentTokenRepository interface to store the tokens.
@@ -700,9 +723,11 @@ token varchar(64) not null,
 last_used timestamp not null
 );
 ```
+
+
 Now that we have all the configuration ready, it’s time to create views using Thymeleaf.
 
-## Thymeleaf layout View
+## 17. Thymeleaf layout View
 
 The most important part of this page is layout:fragment="content". This is the heart of the decorator page (layout). This is tutorial uses Standard Thymeleaf Layout System.
 
@@ -786,7 +811,7 @@ Read more about thymeleaf layouts on https://www.thymeleaf.org/doc/articles/layo
 </body>
 </html>
 ```
-## Thymeleaf Login View
+## 18. Thymeleaf Login View
 This code creates the login form with the username and password fields and renders a login error if there is an error request parameter. The code configures the login form failureUrl to "/login?error", so if the users provide incorrect credentials, they will be redirected to the /login?error URL.
 
 ```html
@@ -865,7 +890,7 @@ This code creates the login form with the username and password fields and rende
 </body>
 </html>
 ```
-## Thymeleaf Userhome View
+## 19. Thymeleaf Userhome View
 The code configures "/home" as defaultSuccessUrl, so after successful authentication, users will be redirected to the /home URL, which will render the userhome.html view.
 ```html
 <!DOCTYPE html>
@@ -923,7 +948,7 @@ The above file is our decorator for content pages we will be creating in the app
 
 Read more about thymeleaf layouts on https://www.thymeleaf.org/doc/articles/layouts.html
 
-## Thymeleaf Adminhome View
+## 20. Thymeleaf Adminhome View
 ```html
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" 
@@ -945,7 +970,7 @@ Read more about thymeleaf layouts on https://www.thymeleaf.org/doc/articles/layo
     
 </html>
 ```
-## Index View
+## 21. Index View
 ```html
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" 
@@ -971,7 +996,7 @@ Read more about thymeleaf layouts on https://www.thymeleaf.org/doc/articles/layo
 </html>
 ```
 Before running this application, we need to initialize the database with some sample data for users and roles.
-## Sample data for Users and Roles - src/main/resources/data.sql
+## 22. Sample data for Users and Roles - src/main/resources/data.sql
 ```sql
 
 create table if not exists persistent_logins ( 
@@ -1002,7 +1027,7 @@ insert into user_role(user_id, role_id) values
 (3,2);
 ```
 The passwords are encrypted using the BCryptPasswordEncoder.encode(plan_tx_password) method.
-## Running Application
+## 23. Running Application
 Two ways we can start the standalone Spring boot application.
 1.  From root directory of the application and type the following command to run it -
 ```
@@ -1025,6 +1050,7 @@ public class SpringbootThymeleafSecurityDemoApplication
 
 }
 ```
+## 24. Demo
 Run the application and go to http://localhost:8080. You will be redirected to the index page:
 
 click on any link will redirect to login page. After submitting the valid credentials (such as admin@gmail.com/admin), you
